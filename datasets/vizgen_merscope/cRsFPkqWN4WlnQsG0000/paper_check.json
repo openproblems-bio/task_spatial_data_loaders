@@ -1,0 +1,54 @@
+{
+  "uid": "cRsFPkqWN4WlnQsG0000",
+  "paper_read": "full text",
+  "paper_url": "https://www.biorxiv.org/content/10.64898/2026.06.30.733275v1.full",
+  "ground_truth": [
+    {
+      "kind": "cell types",
+      "made_by": "authors, computational",
+      "description": "Cells got broad labels (endocrine, exocrine, vascular, stromal, immune; endocrine via transferred labels), then mesenchymal and endothelial cells were re-clustered with Leiden and the clusters were named by the authors from the top marker genes.",
+      "where_in_paper": "Methods, MERFISH cell type annotation / reclustering of mesenchymal and endothelial cells"
+    },
+    {
+      "kind": "spatial domains",
+      "made_by": "authors, manual",
+      "description": "Islet boundaries were outlined by hand in MERSCOPE Visualizer using four criteria (endocrine transcripts, DAPI, endocrine-labelled cells, at least three endocrine cells); 2,387 ND and 1,311 T2D islets.",
+      "where_in_paper": "Methods, manual islet annotation; geometries cited as supplementary tables (Methods say S8-S9, Results say S7)"
+    },
+    {
+      "kind": "segmentation",
+      "made_by": "pipeline or vendor",
+      "description": "Cell segmentation with Cellpose v2.0 inside the MERSCOPE analysis workflow on nuclear and membrane stains; no manual correction described.",
+      "where_in_paper": "Methods, MERFISH image processing / segmentation"
+    }
+  ],
+  "resources": [
+    {
+      "what": "GEO series; the paper says processed AnnData objects and cell-type annotations are in this submission (file list not seen)",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE333737",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "GitHub repo named in the data availability statement for AnnData objects, annotations, gene panel and notebooks (repo page not opened)",
+      "url": "https://github.com/lkim29meneses/Merscope_HumanPancreas_NBs",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "GEO supplementary file folder for the series (built from the GEO path pattern, not opened)",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE333nnn/GSE333737/suppl/",
+      "direct_download": false,
+      "url_seen": false,
+      "filename": null
+    }
+  ],
+  "verdict": "likely",
+  "verdict_reason": "The preprint describes author-named cell types and hand-drawn islet outlines and says annotated AnnData objects are in GEO and GitHub, but neither file list could be opened to confirm the file.",
+  "evidence_quote": null,
+  "evidence_url": null,
+  "label_columns_match": "Plausible but not confirmed: the paper describes a broad labelling step plus a refined reclustering step, which fits merged/specific/refined/final columns, but the preprint text does not use these column names.",
+  "notes": "GEO pages (GSE333737, GSM9771971) returned a fetch rate limit and then a browser check, GEO FTP is blocked by robots, and GitHub was rate limited by the fetch service; so the deposit file list is unverified. Paper was read through a summarising fetch tool, so no verbatim quote is given. Broad endocrine labels come from label transfer (computational); only the vascular/stromal subtypes are marker-named by the authors. Islet outlines are supplementary tables of the preprint, not confirmed in GEO. Segmentation is pipeline Cellpose and does not count. Check that the sample RHIP156 has islet outlines."
+}

@@ -1,0 +1,54 @@
+{
+  "uid": "gDBpq5rITUNGchr50000",
+  "paper_read": "full text",
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13035813/",
+  "ground_truth": [
+    {
+      "kind": "cell types",
+      "made_by": "authors, manual",
+      "description": "Coarse brain cell types (neurons, oligodendrocytes, astrocytes, microglia, endothelial, choroid plexus, RBC) assigned by the authors to Seurat clusters from cluster marker genes plus canonical markers.",
+      "where_in_paper": "Methods, Stereo-seq data processing; Fig. 1c,g"
+    },
+    {
+      "kind": "segmentation",
+      "made_by": "pipeline or vendor",
+      "description": "Cell segmentation with DeepCell on the nuclear (ssDNA) stain image in the Stereo-seq workflow; no manual check or correction is described.",
+      "where_in_paper": "Methods, Stereo-seq data processing"
+    },
+    {
+      "kind": "spatial domains",
+      "made_by": "authors, computational",
+      "description": "BANKSY clusters (lambda 0.2) per chip, of which the authors picked the clusters corresponding to hippocampal CA1, CA3 and dentate gyrus neurons; no anatomical delineation by hand.",
+      "where_in_paper": "Methods, BANKSY clustering; Fig. 1i,j"
+    }
+  ],
+  "resources": [
+    {
+      "what": "GEO series with raw and processed Stereo-seq data (per paper); file list could not be read (NCBI served a browser check to the fetch tool)",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274447",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "GEO supplementary archive; a third-party loader describes it as a tar of GEF files with no other supplementary files (URL built from the GEO pattern, not seen on GEO)",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE274nnn/GSE274447/suppl/GSE274447_RAW.tar",
+      "direct_download": true,
+      "url_seen": false,
+      "filename": "GSE274447_RAW.tar"
+    },
+    {
+      "what": "Authors' R package and analysis code (Seurat-based); no annotated objects or label tables mentioned in the README; also archived at Zenodo DOI 10.5281/zenodo.17959756",
+      "url": "https://github.com/kimberle9/spatialperturbseq",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "likely",
+  "verdict_reason": "The authors named cell types by hand from cluster markers, but I found no deposited file with these labels; the GEO deposit appears to be GEF files only.",
+  "evidence_quote": null,
+  "evidence_url": null,
+  "label_columns_match": "Probably not: the paper's labels were made in Seurat after clustering, while cellTypeID is to my knowledge a default field of the cellbin GEF format, so it is unlikely to carry the authors' cell types; check in the file.",
+  "notes": "GEO page (GSE274447 / GSM9659884) could not be read: NCBI returned a reCAPTCHA browser check to the fetch tool. That the deposit is a tar of GEF files with no extra tables comes from a third-party package page (spatialperturb.readthedocs.io) and from another paper that read the GEFs, not from GEO itself. nature.com could not be fetched; the paper was read on PMC (first ~100k of ~118k characters, which included methods and the data/code availability). Cell type labels are coarse (major classes only). The contents of the repo's inst/extdata folder and of the Source Data xlsx (31 KB, too small for per-cell labels) were not inspected."
+}

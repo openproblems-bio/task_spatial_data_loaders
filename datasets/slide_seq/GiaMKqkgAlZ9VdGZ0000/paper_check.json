@@ -1,0 +1,62 @@
+{
+  "uid": "GiaMKqkgAlZ9VdGZ0000",
+  "paper_read": "full text",
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11564109",
+  "ground_truth": [
+    {
+      "kind": "spatial domains",
+      "made_by": "authors, manual",
+      "description": "A pathologist reviewed the H&E serial sections and annotated tumor and other histological regions; after semi-manual alignment each spatial observation received the label of the region it overlapped.",
+      "where_in_paper": "Methods, H&E histopathology annotation and spatial registration sections (second half of the PMC full text)"
+    },
+    {
+      "kind": "cell types",
+      "made_by": "authors, computational",
+      "description": "Per-bead cell types transferred from the matching sc/snRNA-seq reference with RCTD and with TACCO optimal transport (compositional and max-category labels); automated label transfer, no per-bead manual check described.",
+      "where_in_paper": "Methods, cell type annotation of spatial data with TACCO; Results on label transfer"
+    }
+  ],
+  "resources": [
+    {
+      "what": "CELLxGENE h5ad of this Slide-seqV2 puck (HTAPP-364-SMP-1321, 2958 beads) with RCTD/OT cell type columns",
+      "url": "https://datasets.cellxgene.cziscience.com/0dc10486-eca5-48af-8301-f61d9112c848.h5ad",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "HTAPP-364-SMP-1321_slide_seq_cellxgene.h5ad"
+    },
+    {
+      "what": "Broad Single Cell Portal study SCP2702: per-sample registered data bundles (after registration and annotation) and slide_seq.h5ad; page lists cell type, compartment and region-like labels (e.g. Tumor_1, Fibrosis_1); sign-in required to download",
+      "url": "https://singlecell.broadinstitute.org/single_cell/study/SCP2702",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "CELLxGENE collection landing page",
+      "url": "https://cellxgene.cziscience.com/collections/a96133de-e951-4e2d-ace6-59db8b3bfb1d",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "Analysis code (HTAPP MBC pipelines)",
+      "url": "https://github.com/klarman-cell-observatory/HTAPP-Pipelines/tree/master/HTAPP_MBC",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "HTAN publication page for this paper (raw data via Synapse / dbGaP phs002371)",
+      "url": "https://humantumoratlas.org/publications/htapp_mbc_klughammer_2024",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "likely",
+  "verdict_reason": "The paper describes pathologist H&E region annotations mapped onto the spatial observations, and SCP2702 lists region-like labels, but I could not confirm (sign-in wall, no file inspection) that a file carries them for this specific puck; the cell types are automated label transfer only.",
+  "evidence_quote": "observations were annotated according to the histopathological annotation that they overlapped",
+  "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11564109",
+  "label_columns_match": "Yes: RCTD_cell_type and OT_cell_type correspond to the two label-transfer methods in the paper (RCTD and TACCO-OT, OT being the one used downstream); cell_type / cell_type_ontology_term_id are the CELLxGENE-harmonised version, so all four are computational, not manual, labels.",
+  "notes": "None of the listed label columns is a histopathology region column; whether the CELLxGENE h5ad also holds the pathologist region label was not checked (no download). The region annotation most probably sits in the registered bundle / slide_seq.h5ad on SCP2702, which needs a (free) Single Cell Portal sign-in. Not verified that sample HTAPP-364-SMP-1321 had a usable aligned H&E; beads outside the H&E area were removed by the authors. The paper was read via a summarising fetch in two chunks (chars 0-200000 of ~213000), the quote is as returned by that tool. nature.com itself was not reachable."
+}

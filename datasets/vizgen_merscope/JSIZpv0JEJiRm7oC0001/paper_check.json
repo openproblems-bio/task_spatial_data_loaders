@@ -1,0 +1,68 @@
+{
+  "uid": "JSIZpv0JEJiRm7oC0001",
+  "paper_read": "full text",
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11614693",
+  "ground_truth": [
+    {
+      "kind": "cell types",
+      "made_by": "authors, computational",
+      "description": "Each MERFISH cell was mapped to the SEA-AD MTG taxonomy (subclass and supertype) built from the authors' snRNA-seq reference; the mapping algorithm for MERFISH was not found in the text I could read.",
+      "where_in_paper": "Results, spatial transcriptomics section; Extended Data Fig. 7"
+    },
+    {
+      "kind": "segmentation",
+      "made_by": "pipeline or vendor",
+      "description": "Vizgen post-processing tool (v0.0.5): Cellpose cyto2 on DAPI+PolyT fused with Cellpose nuclei on DAPI ('harmonize'), on one z-plane; no manual correction described.",
+      "where_in_paper": "Methods, 'Spatial transcriptomics data collection'"
+    },
+    {
+      "kind": "spatial domains",
+      "made_by": "unclear",
+      "description": "Cortical layers are drawn in the MERFISH figures (Fig. 5c), but I found no description of how layers were assigned to cells.",
+      "where_in_paper": "Fig. 5c legend only; not found in Methods"
+    }
+  ],
+  "resources": [
+    {
+      "what": "SEA-AD spatial transcriptomics S3 bucket index (MERFISH cell-by-gene tables with coordinates; the listing is rendered by script and showed no entries in my fetch)",
+      "url": "https://sea-ad-spatial-transcriptomics.s3.amazonaws.com/index.html",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "AWS Open Data registry entry listing the bucket sea-ad-spatial-transcriptomics (public, no account needed)",
+      "url": "https://registry.opendata.aws/allen-sea-ad-atlas/",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "SEA-AD 'Our Data' page linking the MERFISH data on AWS",
+      "url": "https://brain-map.org/consortia/sea-ad/our-data",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "Cell ID conversion table between ABC Atlas and SEA-AD single cell and MERFISH datasets (MTG and A9)",
+      "url": "https://allen-brain-map-cms-802451596237-us-west-2.s3.amazonaws.com/SEA-AD/sea-ad.csv",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "sea-ad.csv"
+    },
+    {
+      "what": "Code for annotation, analyses and figures",
+      "url": "https://github.com/AllenInstitute/SEA-AD_2024",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "likely",
+  "verdict_reason": "The paper states MERFISH cells carry subclass/supertype labels mapped from the authors' curated taxonomy and that the tables are in a public S3 bucket, but I could not see the bucket's file list and the labels are label transfer, not manual.",
+  "evidence_quote": null,
+  "evidence_url": null,
+  "label_columns_match": "seaad_class and seaad_subclass fit the taxonomy mapping the paper describes; Layer_annotation could not be traced to any method in the text I read.",
+  "notes": "Doubt on eligibility: the cell types are computational label transfer from snRNA-seq (authors' curated taxonomy), with no manual check described per MERFISH cell; decide whether that counts. Segmentation is pipeline Cellpose and does not count. Layer_annotation origin is unknown (may be in the supplementary methods or the GitHub repo, neither read). nature.com and doi.org were not fetchable, so the PMC copy was read in chunks through a summarising tool; the MERFISH mapping method may sit in a part I did not get, and no verbatim quote is given. The old portal URL in the input redirects to https://brain-map.org/consortia/sea-ad. A community forum post reports trouble matching cells between the MTG MERFISH h5ad and the per-section files."
+}

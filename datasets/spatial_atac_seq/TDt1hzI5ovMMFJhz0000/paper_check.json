@@ -1,0 +1,61 @@
+{
+ "uid": "TDt1hzI5ovMMFJhz0000",
+ "paper_read": "full text",
+ "paper_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13637808",
+ "ground_truth": [
+  {
+   "kind": "cell types",
+   "made_by": "authors, computational",
+   "description": "Unsupervised ArchR clustering gave 12 spatial epigenetic (spEP) clusters for cohort 1, which the authors named from marker gene accessibility scores and spatial pattern (5 tumor and 7 microenvironment clusters, e.g. two macrophage and two fibroblast clusters).",
+   "where_in_paper": "Results, 'Spatial ATAC sequencing reveals epigenetic regulation...' (Fig. 6A,B); STAR Methods, spatial ATAC analysis"
+  },
+  {
+   "kind": "cell types",
+   "made_by": "pipeline or vendor",
+   "description": "Cell identities transferred to tixels from the Xenium reference with Seurat FindTransferAnchors and ArchR gene integration.",
+   "where_in_paper": "STAR Methods, 'Integration of Xenium and spatial-ATAC-seq'"
+  },
+  {
+   "kind": "spatial domains",
+   "made_by": "authors, manual",
+   "description": "A pathologist re-reviewed each sample to confirm diagnosis and mark tumoral and peritumoral areas of interest before sectioning; this is described as sample selection, not as a per-tixel annotation.",
+   "where_in_paper": "STAR Methods, 'Spatial-ATAC-seq'"
+  }
+ ],
+ "resources": [
+  {
+   "what": "Fragments file for D01147 (BCC, immunocompetent, cohort 1), no labels",
+   "url": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9193nnn/GSM9193777/suppl/GSM9193777_D01147_fragments.tsv.gz",
+   "direct_download": true,
+   "url_seen": true,
+   "filename": "GSM9193777_D01147_fragments.tsv.gz"
+  },
+  {
+   "what": "Spatial zip for D01147 (run metadata.json, scalefactors, tissue images, tissue positions list), no labels",
+   "url": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9193nnn/GSM9193777/suppl/GSM9193777_D01147_spatial.zip",
+   "direct_download": true,
+   "url_seen": true,
+   "filename": "GSM9193777_D01147_spatial.zip"
+  },
+  {
+   "what": "GEO series landing page",
+   "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE306129",
+   "direct_download": false,
+   "url_seen": true,
+   "filename": null
+  },
+  {
+   "what": "Authors' analysis code repository (file tree not readable through WebFetch)",
+   "url": "https://gitlab.com/railab/spatial-biology-reveals-macrophage-dysfunction-in-immunosuppressed-non-melanoma-skin-cancer",
+   "direct_download": false,
+   "url_seen": true,
+   "filename": null
+  }
+ ],
+ "verdict": "likely",
+ "verdict_reason": "The authors named the 12 cohort-1 spEP clusters from marker accessibility, but GEO has only fragments and spatial files and no per-tixel label file was found.",
+ "evidence_quote": "identified 5 distinct tumor clusters and 7 distinct TME clusters",
+ "evidence_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13637808",
+ "label_columns_match": null,
+ "notes": "Read as the NIH author manuscript (PMC13637808) via NCBI E-utilities; cell.com and the PMC HTML page could not be fetched. The published title differs slightly from the GEO title ('altered macrophage states'). The named clusters are marker-based names on unsupervised clusters, not manual per-tixel labels; no segmentation (tixels). The GitLab repo contents and its Zenodo archive were not readable, so a label table there cannot be excluded. Raw reads are not in GEO (patient privacy); the matching Xenium data are a separate series, GSE306130. GEO series and sample records were read in GEO's text view (acc.cgi?...&form=text) because the HTML page returned a browser check to WebFetch."
+}

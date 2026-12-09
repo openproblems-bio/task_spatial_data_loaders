@@ -1,0 +1,41 @@
+{
+  "uid": "KIKCSr7w91RhkFwV0000",
+  "paper_read": "full text",
+  "paper_url": "https://www.nature.com/articles/s41586-023-05795-1",
+  "ground_truth": [
+    {
+      "kind": "cell types",
+      "made_by": "authors, computational",
+      "description": "Per-pixel cell type labels from Seurat label transfer of reference scRNA-seq atlases; the dominant type is assigned to each 20 um pixel (no manual curation described).",
+      "where_in_paper": "Methods, 'Integrative data analysis and cell type identification'"
+    },
+    {
+      "kind": "spatial domains",
+      "made_by": "authors, computational",
+      "description": "Unsupervised RNA / histone-mark (CUT&Tag) clusters per pixel (Seurat, Signac, ArchR), matched to anatomy by comparison with Nissl-stained sections.",
+      "where_in_paper": "Methods, clustering and 'Correlation analysis'"
+    }
+  ],
+  "resources": [
+    {
+      "what": "GEO series holding this replicate sample (GSM6753042); page could NOT be read (GEO blocked the fetch)",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218593",
+      "direct_download": false,
+      "url_seen": false,
+      "filename": null
+    },
+    {
+      "what": "UCSC Cell Browser for the paper; sub-dataset 'Mouse P22 spatial RNA+H3K27ac' (9,370 spots) has only unnamed columns RNA_clusters R0-R12 and H3K27ac_clusters C0-C11; it does not match this sample's 2,499 pixels",
+      "url": "https://brain-spatial-omics.cells.ucsc.edu",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "could not tell",
+  "verdict_reason": "Paper was read and describes only unsupervised clusters and automated label transfer, but the GEO deposit page could not be opened, so the file list is unverified.",
+  "evidence_quote": "if more than one cell type was presented in one pixel",
+  "evidence_url": "https://www.nature.com/articles/s41586-023-05795-1",
+  "label_columns_match": null,
+  "notes": "Leaning 'no': all annotation in the paper is computational; no segmentation (20 um pixels), no manual region annotation file found. GEO returned a reCAPTCHA interstitial / rate limit on every attempt, so GSE218593 was not checked. This is a 50x50-pixel replicate ('repH3K27ac'); the UCSC H3K27ac sub-dataset is a different, 100x100 section."
+}

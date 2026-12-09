@@ -1,0 +1,82 @@
+{
+  "uid": "qiNYqWzFkvOOrbYT0000",
+  "paper_read": "full text",
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10979999",
+  "ground_truth": [
+    {
+      "kind": "segmentation",
+      "made_by": "authors, computational",
+      "description": "Whole-cell masks from Mesmer with DAPI as nuclear channel and a merged CD45 + Vimentin + NaK-ATPase membrane channel; run by the authors, no manual correction described.",
+      "where_in_paper": "Methods, CODEX cell segmentation; figshare record 25127579 description"
+    },
+    {
+      "kind": "cell types",
+      "made_by": "authors, computational",
+      "description": "AML/NSM cells got their labels by RPCA label transfer (Seurat v4) from the manually annotated normal bone marrow atlas, not by manual annotation; NPM1-mutant blasts were called with a QuPath classifier.",
+      "where_in_paper": "Methods, reference mapping of AML and NSM CODEX samples; figshare record 25127657 description"
+    },
+    {
+      "kind": "spatial domains",
+      "made_by": "authors, computational",
+      "description": "Cellular neighborhoods from k-means on nearest-neighbor cell type windows, computed separately for AML diagnostic, post-therapy and NSM samples and named manually.",
+      "where_in_paper": "Methods, neighborhood analysis; figshare record 25127657 description"
+    }
+  ],
+  "resources": [
+    {
+      "what": "Mesmer whole-cell segmentation mask for this sample",
+      "url": "https://ndownloader.figshare.com/files/44360006",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "AML2_183_Scan1_segmentation_cell.tif"
+    },
+    {
+      "what": "Seurat object of all AML/NSM cells with reference-mapped cell labels and neighborhood annotations in metadata (226 MB)",
+      "url": "https://ndownloader.figshare.com/files/44363981",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "AML_NSM_RefMap_Seurat_v2.rds"
+    },
+    {
+      "what": "Raw CODEX image of this sample",
+      "url": "https://ndownloader.figshare.com/files/44359775",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "AML2_183_Scan1.qptiff"
+    },
+    {
+      "what": "Marker list for the 54-plex panel",
+      "url": "https://ndownloader.figshare.com/files/44359796",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "MarkerList.txt"
+    },
+    {
+      "what": "Figshare+ record with the AML/NSM segmentation masks (8 files)",
+      "url": "https://plus.figshare.com/articles/dataset/Acute_Myeloid_Leukemia_AML_and_Negative_Staging_Marrow_NSM_CODEX_Segmentation_Masks/25127579",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "Figshare+ record with the processed Seurat objects (NBM atlas, AML/NSM reference map, manual MSC object)",
+      "url": "https://plus.figshare.com/articles/dataset/Processed_CODEX_Data_Seurat_Objects_/25127657",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "Figshare+ collection for the paper (7 records, incl. H&E images of the same samples)",
+      "url": "https://doi.org/10.25452/figshare.plus.c.7174914",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "yes",
+  "verdict_reason": "The authors deposited a Mesmer segmentation mask for exactly this sample plus a Seurat object with per-cell labels and manually named neighborhoods, both downloadable from the same figshare collection.",
+  "evidence_quote": "automated label transfer using RPCA in Seurat v4",
+  "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10979999",
+  "label_columns_match": null,
+  "notes": "The 'yes' rests on the author-run segmentation and the manually named neighborhoods. Cell type labels for the AML/NSM samples are NOT manual: they are label transfer from the normal bone marrow atlas (which is manually annotated; that atlas is a separate set of samples, figshare 25122311 / 25127495 / Normal_Bone_Marrow_CODEX_Atlas_Seurat_v2.rds), so they are weak as cell type ground truth. Segmentation is unedited Mesmer output. The Cell article page was not read (redirect to Elsevier, not followed); methods come from the bioRxiv preprint on PMC (10.1101/2024.03.14.585083), which lists HuBMAP rather than figshare for CODEX data, so the figshare link to the paper comes from the collection title only. The Seurat object covers all 8 samples and must be subset to AML2_183; column names and the mapping of Seurat cell IDs to mask label IDs were not checked. File lists were read through the figshare API (api.figshare.com/v2/articles/<id>). The quote came through the fetch tool's reading of the page, check the wording before reuse."
+}

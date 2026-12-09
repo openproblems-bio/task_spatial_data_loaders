@@ -1,0 +1,42 @@
+{
+  "uid": "c8PTWfIe5ohyWGD50000",
+  "paper_read": "full text",
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567548",
+  "ground_truth": [
+    {
+      "kind": "other",
+      "made_by": "authors, computational",
+      "description": "For human spleen the paper shows only unsupervised clustering of the 25 um pixels on protein and on RNA (Extended Data Fig. 5a), with no cluster names, no cell types, no region annotation and no segmentation.",
+      "where_in_paper": "Main text (one sentence on spleen and thymus) and legend of Extended Data Fig. 5"
+    }
+  ],
+  "resources": [
+    {
+      "what": "GEO series named in the data availability statement (page could not be read, file list unknown)",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213264",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "R scripts of the paper, named in the code availability statement (not opened, fetch was rate limited)",
+      "url": "https://github.com/edicliuyang/Hiplex_proteome",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "High-resolution microscope images, figshare DOI 10.6084/m9.figshare.20723680 named in the data availability statement (not opened; URL built from the DOI)",
+      "url": "https://doi.org/10.6084/m9.figshare.20723680",
+      "direct_download": false,
+      "url_seen": false,
+      "filename": null
+    }
+  ],
+  "verdict": "could not tell",
+  "verdict_reason": "The paper gives no author ground truth for human spleen, but the GEO deposit could not be opened, so the file list is unchecked.",
+  "evidence_quote": "spatial clustering (based protein) and spatial clustering (based on RNA)",
+  "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567548",
+  "label_columns_match": null,
+  "notes": "Leans strongly to 'no': named clusters in the paper belong to human tonsil and mouse spleen, not human spleen. GEO pages (GSE213264, GSM6578063) returned only a browser-check page to the fetch service, twice; a person should look at the GSM supplementary files once to confirm there is no label file. Pixels are a microfluidic grid, so no segmentation exists by design. The quote was returned by the fetch tool's reader, not seen by me in raw page text."
+}

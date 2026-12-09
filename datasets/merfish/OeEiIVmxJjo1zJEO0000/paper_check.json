@@ -1,0 +1,69 @@
+{
+  "uid": "OeEiIVmxJjo1zJEO0000",
+  "paper_read": "full text",
+  "paper_url": "https://link.springer.com/10.1038/s41467-024-55325-4",
+  "ground_truth": [
+    {
+      "kind": "cell types",
+      "made_by": "authors, manual",
+      "description": "MERFISH cells were clustered and the clusters named by the authors from established marker genes (hepatocyte zonal groups, macrophage and mesenchymal subsets, etc.); these MERFISH annotations were then used as the reference for the snRNA-seq labels.",
+      "where_in_paper": "Results (MERFISH cell atlas of healthy liver) and Methods (clustering / snRNA-seq integration)"
+    },
+    {
+      "kind": "segmentation",
+      "made_by": "authors, computational",
+      "description": "3D cell boundaries from Cellpose (v0.7.2) on a Na+/K+-ATPase membrane stain, refined with Baysor (v0.5.0); no manual curation is described and no boundary files were seen in the deposit.",
+      "where_in_paper": "Methods, MERFISH image analysis / cell segmentation"
+    }
+  ],
+  "resources": [
+    {
+      "what": "AnnData of all healthy + fibrotic MERFISH cells (2.2 GB); expected to hold the per-cell cell type labels",
+      "url": "https://zenodo.org/records/10634153/files/adata_healthy_diseased_merfish.h5ad?download=1",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "adata_healthy_diseased_merfish.h5ad"
+    },
+    {
+      "what": "AnnData of healthy MERFISH cells only (350 MB); AM061 is a healthy sample",
+      "url": "https://zenodo.org/records/10634153/files/adata_healthy_merfish.h5ad?download=1",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "adata_healthy_merfish.h5ad"
+    },
+    {
+      "what": "Per-cell metadata table for healthy MERFISH cells (21 MB), same content as obs in CSV form",
+      "url": "https://zenodo.org/records/10634153/files/cell_properties_healthy_merfish.csv?download=1",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "cell_properties_healthy_merfish.csv"
+    },
+    {
+      "what": "Per-sample file for AM061 (1.1 GB CSV); content not described on the page, probably decoded transcripts",
+      "url": "https://zenodo.org/records/10634153/files/AM061_20211015.csv?download=1",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "AM061_20211015.csv"
+    },
+    {
+      "what": "README describing files and columns (could not be read through the fetch tool)",
+      "url": "https://zenodo.org/records/10634153/files/README.md?download=1",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "README.md"
+    },
+    {
+      "what": "Dryad deposit named in the paper's data availability statement (raw + processed MERFISH, processed snRNA-seq); not opened",
+      "url": "https://datadryad.org/stash/dataset/doi:10.5061/dryad.37pvmcvsg",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "yes",
+  "verdict_reason": "The authors named MERFISH clusters by marker genes and the processed h5ad/CSV tables with per-cell metadata are downloadable from Zenodo.",
+  "evidence_quote": "Each cluster was defined by established markers, supporting our cluster assignment.",
+  "evidence_url": "https://link.springer.com/10.1038/s41467-024-55325-4",
+  "label_columns_match": "Cell_Type_final is consistent with the marker-based cluster names the paper describes, but I could not read the README or file headers to confirm the column name; cell_type_ontology_term_id is not mentioned in the paper and looks like it was added during curation.",
+  "notes": "The quote was relayed by the fetch tool and should be checked against the page. The paper cites Dryad (doi:10.5061/dryad.37pvmcvsg), not Zenodo; the Zenodo record lists that Dryad DOI as its related identifier, so it is the same deposit. Segmentation is Cellpose + Baysor by the authors, not vendor software as the DB field says; no masks or polygons were seen in the file list, and it is purely computational. Zonation appears only through hepatocyte cluster names, no separate per-cell region label was found. nature.com and PubMed Central could not be fetched; the paper was read on link.springer.com."
+}

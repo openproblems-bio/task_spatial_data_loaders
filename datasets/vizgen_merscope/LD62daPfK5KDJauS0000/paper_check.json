@@ -1,0 +1,35 @@
+{
+  "uid": "LD62daPfK5KDJauS0000",
+  "paper_read": "abstract only",
+  "paper_url": "https://vizgen.com/resources/molecular-and-spatial-signatures-of-mouse-embryonic-endothelial-cells-at-single-cell-resolution/",
+  "ground_truth": [
+    {
+      "kind": "cell types",
+      "made_by": "unclear",
+      "description": "The abstract says MERFISH of 15,448 endothelial cells validated the scRNA-seq-defined EC subtypes and placed them in space; how MERFISH cells were labelled is not stated in the abstract.",
+      "where_in_paper": "Abstract, Results"
+    }
+  ],
+  "resources": [
+    {
+      "what": "Zenodo record with MERSCOPE raw data of mouse E9.5 and E15.5 (two zip files, 17.6 GB and 789.5 MB; one named E15.5_MERSCOPE.zip)",
+      "url": "https://zenodo.org/records/10655724",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "GEO series page (could not be opened; file list unknown)",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247450",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "could not tell",
+  "verdict_reason": "Only the abstract was readable and the GEO pages could not be opened, so neither the annotation method nor any label file could be checked.",
+  "evidence_quote": null,
+  "evidence_url": null,
+  "label_columns_match": null,
+  "notes": "ahajournals.org refused the fetch, no PMC copy was found, and GEO (GSE247450, GSM7890128) returned a rate limit and then a browser check. The Zenodo record is described as raw MERSCOPE output, so it may hold the vendor cell boundaries and cell-by-gene tables but probably no author labels; contents of the zips not seen. Which embryo stage GSM7890128 is was not confirmed (1,077 cells suggests the small E9.5 sample, a guess). The study is about endothelial subtypes only, so any labels would likely cover ECs, not all cells."
+}

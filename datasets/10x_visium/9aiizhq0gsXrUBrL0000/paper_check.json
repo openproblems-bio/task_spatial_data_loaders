@@ -1,0 +1,68 @@
+{
+  "uid": "9aiizhq0gsXrUBrL0000",
+  "paper_read": "full text",
+  "paper_url": "https://www.nature.com/articles/s41586-023-05869-0",
+  "ground_truth": [
+    {
+      "kind": "spatial domains",
+      "made_by": "authors, computational",
+      "description": "SpatialDE2 tissue segmentation of Visium spots, with clusters assigned by the authors to three regions (placenta; decidua and villi tips; myometrium) after visual inspection, guided by uSMC and decidual stromal cell locations.",
+      "where_in_paper": "Methods, Visium analysis part (near 'Location of cell types in Visium data')"
+    },
+    {
+      "kind": "spatial domains",
+      "made_by": "authors, manual",
+      "description": "Trophoblast microenvironments ME1-ME5 defined from manual histological annotation of the tissue sections.",
+      "where_in_paper": "Results (trophoblast microenvironments); no Methods subsection with annotator or tool found"
+    },
+    {
+      "kind": "cell types",
+      "made_by": "authors, computational",
+      "description": "Per-spot cell state abundances from cell2location, with donor P13 snRNA-seq as reference.",
+      "where_in_paper": "Methods, section 'Location of cell types in Visium data'"
+    }
+  ],
+  "resources": [
+    {
+      "what": "CELLxGENE h5ad for Visium section Pla_HDBR9518710, with cell_type per spot (no region column seen in the metadata)",
+      "url": "https://datasets.cellxgene.cziscience.com/cb243037-4550-4fa4-91f6-f1f93af6d880.h5ad",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "9aiizhq0gsXrUBrL0000_cellxgene.h5ad"
+    },
+    {
+      "what": "ArrayExpress deposit of the Visium data (page could not be opened)",
+      "url": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-12698",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "Authors' code repository (analysis notebooks; may contain region/microenvironment assignments, not opened)",
+      "url": "https://github.com/ventolab/MFI",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "Authors' web portal for the maternal-fetal interface atlas (not opened)",
+      "url": "https://www.reproductivecellatlas.org/mfi.html",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "BioImage Archive image datasets of the study (not opened)",
+      "url": "https://www.ebi.ac.uk/biostudies/bioimages/studies/S-BIAD615",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "likely",
+  "verdict_reason": "The paper describes author-made tissue regions and manually annotated microenvironments on the Visium sections, but I found no downloadable file that carries them for this sample.",
+  "evidence_quote": "was done upon visual inspection",
+  "evidence_url": "https://www.nature.com/articles/s41586-023-05869-0",
+  "label_columns_match": "cell_type (e.g. extravillous trophoblast, syncytiotrophoblast cell, uterine smooth muscle cell, stromal cell, unknown) fits a per-spot summary of the cell2location mapping, i.e. computational cell types; it is not the region or microenvironment annotation the paper describes.",
+  "notes": "The ArrayExpress page E-MTAB-12698 could not be opened (fetch service rate limit), so its file list is unchecked. I could not confirm that this section (Pla_HDBR9518710) is among the ones with SpatialDE2 regions or ME1-ME5 annotation. The last part of the Nature page (after character 200000, mostly references/extended data) was not read. Region and microenvironment labels would have to be looked for in the ventolab/MFI repository or requested from the authors. CELLxGENE h5ad has 4992 spots versus n_obs 1216 in the input."
+}

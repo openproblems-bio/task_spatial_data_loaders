@@ -1,0 +1,28 @@
+{
+  "uid": "NHyd5DFysygNrkdu0000",
+  "paper_read": "full text",
+  "paper_url": "https://www.sciencedirect.com/science/article/pii/S2468024926032468",
+  "ground_truth": [],
+  "resources": [
+    {
+      "what": "GEO subseries with the Xenium data, named in the paper's data availability statement (page itself not readable for me)",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE286184",
+      "direct_download": false,
+      "url_seen": false,
+      "filename": null
+    },
+    {
+      "what": "GEO superseries (snRNA-seq GSE271188 + Xenium GSE286184)",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE286186",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "could not tell",
+  "verdict_reason": "The main text says nothing on how Xenium cells were segmented or annotated, and I could not open the GEO deposit or the Supplementary Methods to check.",
+  "evidence_quote": null,
+  "evidence_url": null,
+  "label_columns_match": null,
+  "notes": "Main text read on ScienceDirect; Supplementary Methods PDF not read. Xenium is used only as validation (marker co-expression images, one neighbourhood analysis); the manual marker-based cell type annotation described in the paper is for the snRNA-seq data, not for Xenium. All GEO pages (GSE286186, GSE286184) returned a browser-check page, so the file list is unknown; the omicsdi.org mirror only shows the abstract. Realistic expectation: no author ground truth for the Xenium samples, but this is not verified. Data availability also mentions requests to the corresponding author under a material transfer agreement."
+}

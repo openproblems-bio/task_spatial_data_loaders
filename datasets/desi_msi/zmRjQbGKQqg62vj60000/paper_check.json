@@ -1,0 +1,41 @@
+{
+  "uid": "zmRjQbGKQqg62vj60000",
+  "paper_read": "full text",
+  "paper_url": "https://spiral.imperial.ac.uk/bitstreams/06e72611-e551-4bcd-b5d9-f859477fa685/download",
+  "ground_truth": [
+    {
+      "kind": "spatial domains",
+      "made_by": "authors, manual",
+      "description": "Two specialist histopathologists (third as tie-breaker) assessed H&E and anti-cytokeratin AE1/AE3 IHC sections of the lymph nodes and marked metastasis locations on the digital histology images; tissue classes used for the co-registered DESI images are LN parenchyma, LN connective tissue, carbon deposits, fat, micro-/macro-metastases, metastases with chemotherapy response, and primary tumour.",
+      "where_in_paper": "Methods, 'Histopathological assessment: reference test' and 'Data processing for spatial prediction of metastases'"
+    },
+    {
+      "kind": "other",
+      "made_by": "authors, computational",
+      "description": "Per-pixel classifier output (LDA with recursive maximum margin criterion) labelling pixels healthy / metastasis / glass / outlier; this is a prediction, not ground truth.",
+      "where_in_paper": "Methods, 'Data processing for spatial prediction of metastases'"
+    }
+  ],
+  "resources": [
+    {
+      "what": "MetaboLights study landing page (imzML/ibd pairs per section plus an Info.xlsx; file list only seen as a truncated search snippet from OmicsDI)",
+      "url": "https://www.ebi.ac.uk/metabolights/MTBLS385",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "Accepted manuscript PDF (Imperial Spiral repository)",
+      "url": "https://spiral.imperial.ac.uk/bitstreams/06e72611-e551-4bcd-b5d9-f859477fa685/download",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "AbbassiGhadi2016_accepted.pdf"
+    }
+  ],
+  "verdict": "likely",
+  "verdict_reason": "The paper describes histopathologist-made, co-registered tissue-type annotations, but I found no file carrying them: the MetaboLights file list I could see (partially) holds only imzML/ibd pairs and one Info.xlsx.",
+  "evidence_quote": "mapped onto the digital images",
+  "evidence_url": "https://spiral.imperial.ac.uk/bitstreams/06e72611-e551-4bcd-b5d9-f859477fa685/download",
+  "label_columns_match": null,
+  "notes": "Read the accepted manuscript, not the AACR version of record (doi.org was rate-limited by the fetch service). The MetaboLights page and API for MTBLS385 could not be fetched (fetch-service rate limit on ebi.ac.uk, several tries); file names come from a truncated OmicsDI search snippet, so I could not confirm that LNTO30_8M_4 is listed, nor what Info.xlsx contains (it may hold per-sample metadata such as metastasis status - worth opening). The paper has no data availability statement or accession; co-registration details are in supplementary methods I did not see. The quote was relayed by the fetch tool's summariser; check against the PDF. Annotations are likely image-level overlays held by the authors (Takats lab, Imperial), not deposited per-pixel labels."
+}
