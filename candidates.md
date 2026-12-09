@@ -4,15 +4,17 @@ Catalog release 2026-11-26. Written by `select_candidates.py`.
 
 ## 10x_spatial_transcriptomics
 
-3 of 576 datasets pass the filters.
+552 of 576 datasets pass the filters.
 
 | uid | ground truth | organism | tissue | disease | n_obs | MB | doi |
 |---|---|---|---|---|---|---|---|
 | `zmo1zWQV834b8bo60001` | none known | human | skin of body | skin squamous cell carcinoma | 1,071 | 292 | [10.1016/j.cell.2020.05.039](https://doi.org/10.1016/j.cell.2020.05.039) |
+| `qq27paBybohTDwsA0001` | none known | mouse | spinal cord | amyotrophic lateral sclerosis | 89 | 23 | [10.1126/science.aav9776](https://doi.org/10.1126/science.aav9776) |
+| `YuQEwiqHiOK1FPeG0001` | none known | mouse | brain | normal | 152 | 64 | [10.1126/sciadv.abb3446](https://doi.org/10.1126/sciadv.abb3446) |
 
 ## 10x_visium
 
-2658 of 5051 datasets pass the filters.
+3085 of 5051 datasets pass the filters.
 
 | uid | ground truth | organism | tissue | disease | n_obs | MB | doi |
 |---|---|---|---|---|---|---|---|
@@ -32,7 +34,7 @@ Catalog release 2026-11-26. Written by `select_candidates.py`.
 
 ## 10x_xenium
 
-1020 of 2084 datasets pass the filters.
+1021 of 2084 datasets pass the filters.
 
 | uid | ground truth | organism | tissue | disease | n_obs | MB | doi |
 |---|---|---|---|---|---|---|---|
@@ -42,7 +44,7 @@ Catalog release 2026-11-26. Written by `select_candidates.py`.
 
 ## akoya_phenocycler
 
-302 of 313 datasets pass the filters.
+303 of 313 datasets pass the filters.
 
 | uid | ground truth | organism | tissue | disease | n_obs | MB | doi |
 |---|---|---|---|---|---|---|---|
@@ -52,7 +54,7 @@ Catalog release 2026-11-26. Written by `select_candidates.py`.
 
 ## bruker_cosmx
 
-209 of 352 datasets pass the filters.
+248 of 352 datasets pass the filters.
 
 | uid | ground truth | organism | tissue | disease | n_obs | MB | doi |
 |---|---|---|---|---|---|---|---|
@@ -62,7 +64,7 @@ Catalog release 2026-11-26. Written by `select_candidates.py`.
 
 ## dbit_seq
 
-51 of 74 datasets pass the filters.
+56 of 74 datasets pass the filters.
 
 | uid | ground truth | organism | tissue | disease | n_obs | MB | doi |
 |---|---|---|---|---|---|---|---|
@@ -90,7 +92,7 @@ Catalog release 2026-11-26. Written by `select_candidates.py`.
 
 ## ionpath_mibiscope
 
-2539 of 3624 datasets pass the filters.
+3221 of 3624 datasets pass the filters.
 
 | uid | ground truth | organism | tissue | disease | n_obs | MB | doi |
 |---|---|---|---|---|---|---|---|
@@ -100,7 +102,7 @@ Catalog release 2026-11-26. Written by `select_candidates.py`.
 
 ## maldi_msi
 
-361 of 864 datasets pass the filters.
+365 of 864 datasets pass the filters.
 
 | uid | ground truth | organism | tissue | disease | n_obs | MB | doi |
 |---|---|---|---|---|---|---|---|
@@ -120,7 +122,7 @@ Catalog release 2026-11-26. Written by `select_candidates.py`.
 
 ## sbt_hyperion
 
-286 of 1407 datasets pass the filters.
+308 of 1407 datasets pass the filters.
 
 | uid | ground truth | organism | tissue | disease | n_obs | MB | doi |
 |---|---|---|---|---|---|---|---|
@@ -159,7 +161,7 @@ Catalog release 2026-11-26. Written by `select_candidates.py`.
 
 ## spatial_cite_seq
 
-23 of 24 datasets pass the filters.
+24 of 24 datasets pass the filters.
 
 | uid | ground truth | organism | tissue | disease | n_obs | MB | doi |
 |---|---|---|---|---|---|---|---|
@@ -195,7 +197,7 @@ Catalog release 2026-11-26. Written by `select_candidates.py`.
 
 ## stomics_stereo_seq
 
-73 of 119 datasets pass the filters.
+74 of 119 datasets pass the filters.
 
 | uid | ground truth | organism | tissue | disease | n_obs | MB | doi |
 |---|---|---|---|---|---|---|---|
@@ -205,7 +207,7 @@ Catalog release 2026-11-26. Written by `select_candidates.py`.
 
 ## vizgen_merscope
 
-560 of 786 datasets pass the filters.
+565 of 786 datasets pass the filters.
 
 | uid | ground truth | organism | tissue | disease | n_obs | MB | doi |
 |---|---|---|---|---|---|---|---|

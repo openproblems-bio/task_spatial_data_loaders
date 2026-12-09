@@ -1,7 +1,8 @@
 """Pick up to 3 candidate datasets per technology from the SpatialData-DB catalog.
 
 Run:  python select_candidates.py
-Reads the catalog (no login needed) and obs_columns.csv (written by scan_obs_columns.py).
+Reads the catalog (no login needed), obs_columns.csv (written by scan_obs_columns.py) and paper_checks.csv
+(the datasets whose paper was read, from the branch paper-check).
 Writes candidates.csv and candidates.md.
 """
 
@@ -12,7 +13,6 @@ import sddb
 
 RELEASE = "2026-11-26"  # catalog release, pinned so the list is reproducible
 PER_TECHNOLOGY = 3
-MIN_OBS = 1000  # cells, spots or bins in the main table
 
 catalog = sddb.Catalog(version=RELEASE).query().to_df()
 
@@ -24,7 +24,7 @@ keep = (
   & ~catalog.license_unknown.fillna(True)
   & catalog.doi.notna()  # a paper: the reference, and where author annotations are described
   & catalog.review_status.isna()  # not flagged by the SpatialData-DB curators
-  & (catalog.n_obs >= MIN_OBS)
+  & (catalog.n_obs > 0)  # a table that is not empty
   & (catalog.n_features > 0)
 )
 datasets = catalog[keep].copy()
@@ -49,11 +49,13 @@ datasets["ground_truth"] = "none known"
 datasets.loc[datasets.label_columns.notna(), "ground_truth"] = "label columns, to check"
 datasets.loc[datasets.segmentation_source == "depositor", "ground_truth"] = "author segmentation"
 
-# 3. Per technology: best ground truth first, then smallest download, one dataset per study.
+# 3. Per technology: best lead for ground truth first, then datasets whose paper was already read, then the smallest
+#    download. One dataset per study.
 rank = {"author segmentation": 0, "label columns, to check": 1, "none known": 2}
 datasets["rank"] = datasets.ground_truth.map(rank)
+datasets["unchecked"] = ~datasets.uid.isin(pd.read_csv("paper_checks.csv").uid)
 candidates = (
-  datasets.sort_values(["technology", "rank", "size_bytes"])
+  datasets.sort_values(["technology", "rank", "unchecked", "size_bytes"])
   .drop_duplicates(["technology", "study_id"])
   .groupby("technology")
   .head(PER_TECHNOLOGY)

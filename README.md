@@ -14,9 +14,10 @@ A dataset is on the list if it has
   of the data),
 - a DOI,
 - no open review flag in SpatialData-DB,
-- a table with at least 1,000 observations.
+- a table that is not empty.
 
-Per technology we then take the most promising lead for ground truth first, then the smallest download, one dataset per study.
+Per technology we then take the most promising lead for ground truth first, then datasets whose paper was already
+read (`paper_checks.csv`, from the branch `paper-check`), then the smallest download. One dataset per study.
 
 | Lead | Meaning |
 |---|---|
