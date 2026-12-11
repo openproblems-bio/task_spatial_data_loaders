@@ -1,48 +1,45 @@
 # Task 01: spatial data loaders
 
-Loaders that bring datasets from [SpatialData-DB](https://spatialdata-db-web.pages.dev/) into Open Problems.
+Bring the samples of [SpatialData-DB](https://spatialdata-db-web.pages.dev/) into Open Problems.
+Started at the BioHackathon 2026 (7 to 11 December). State of 11 December 2026. Open work is in the issues.
 
-## Candidate datasets
+## Steps, and where each stands
 
-**[candidates.md](candidates.md)**: up to 3 datasets per technology to build and test a loader on.
-The same list with more columns is in `candidates.csv`.
+A sample passes six steps on its way to Open Problems. [`overview/overview.csv`](overview/overview.csv) has one
+row per sample and one column per step.
 
-A dataset is on the list if it has
+| Step | What it means | Samples | Lives in |
+|---|---|---|---|
+| 1. Metadata | Organism and tissue ontology terms are known | 15,509 of 16,564 | `overview/` |
+| 2. Format | The technology fits the Open Problems format with one table per modality (`table_rna`, `table_prot`) | 14,219 (9,270 before the format change) | fork, branch [`spatial-modality-tables`](https://github.com/theislab/datasets/tree/spatial-modality-tables) |
+| 3. Loaded | A loader wrote the sample, the output passes the format check and `check_store` | 3 (2 Xenium, 1 MIBI) | fork, branch [`spatialdata-db-loaders`](https://github.com/theislab/datasets/tree/spatialdata-db-loaders) |
+| 4. Audit | Licence, source, who made each item and how, each with a quote and a URL | 1 test run (Xenium) | `audits/` |
+| 5. Processing | Normalise, PCA, neighbours | 0 | not started |
+| 6. Workflow, publish | Nextflow workflow, launch script, build | 0 | not started |
 
-- organism and tissue ontology terms,
-- a licence that the catalog marks as redistributable (for GEO that is the policy of the repository, not a licence
-  of the data),
-- a DOI,
-- no open review flag in SpatialData-DB,
-- a table that is not empty.
+Step 2 is counted by technology, not tested per sample. The format change is agreed with Robrecht (10 December)
+and not merged. No pull request to `openproblems-bio/datasets` is open yet.
 
-Per technology we then take the most promising lead for ground truth first, then datasets whose paper was already
-read (`paper_checks.csv`, from the branch `paper-check`), then the smallest download. One dataset per study.
+Ground truth (cell types, segmentations or domains made or checked by people) is needed per benchmark task, not
+for every sample. Leads are in `candidates/`, a first reading of 57 papers is in `paper-crawling/`.
 
-| Lead | Meaning |
+## Where things are
+
+| Where | What |
 |---|---|
-| author segmentation | The catalog says the authors deposited the masks. Ground truth only if people made or corrected them. |
-| label columns, to check | The table has columns named like cell types or annotations. Ground truth only if people assigned or curated them. |
-| none known | No masks from the authors and no such column. Needs annotations from the paper, or it has no ground truth. |
+| `overview/` | `build_overview.py` writes `overview.csv` from the catalog |
+| `audits/` | One file per audited sample, in the format of [openproblems-bio/datasets](https://github.com/openproblems-bio/datasets/tree/main/scripts/create_resources/audits). The brief for the agent that writes one: [`.claude/agents/dataset-auditor.md`](.claude/agents/dataset-auditor.md) |
+| `candidates/` | A starter set of up to 3 samples per technology to build and test on (`candidates.md`). Not the set to publish |
+| `paper-crawling/` | Work in progress, separate from the audit: agents read the paper of each candidate for ground truth from the authors. Result per sample: `paper_check.md`. The `download.py` files were never run |
+| [`theislab/datasets`](https://github.com/theislab/datasets) | Fork of `openproblems-bio/datasets`. `spatial-modality-tables`: the format change. `spatialdata-db-loaders`: the Xenium and MIBI loaders, on top of it. How to run them: the README beside each loader |
 
-## Run it
+## Run
 
 ```bash
 pip install pandas git+https://github.com/theislab/spatialdata-db-client
-python select_candidates.py
+python overview/build_overview.py                    # the overview, no login needed
+cd candidates && python select_candidates.py         # the candidates
 ```
 
-`obs_columns.csv` lists the column names of the tables of one dataset per study (scanned on 7 December 2026).
-To redo the scan: `pip install zarr`, `lamin login`, then `python scan_obs_columns.py all`.
-
-## Audits
-
-The list above only gives leads. Whether a dataset has ground truth, and its licence and provenance, is decided by an
-audit in the way of [openproblems-bio/datasets](https://github.com/openproblems-bio/datasets/tree/main/scripts/create_resources/audits):
-`audits/<uid>.yaml`, in which every claim carries a quoted sentence and its URL. An annotation is ground truth when
-its method is `manual` or `both`, whoever made it. Open Problems records datasets without ground truth too.
-
-[`.claude/agents/dataset-auditor.md`](.claude/agents/dataset-auditor.md) is their brief with the changes that a
-dataset without a loader needs: the catalog is where to look and not evidence, one label column is proposed as
-`cell_type`, and the notes end with the catalog values that the sources contradict. It also has the command that
-checks a file with their checker. Use one agent per dataset.
+`candidates/obs_columns.csv` lists the table columns of one sample per study (scanned on 7 December 2026). To redo
+the scan: `pip install zarr`, `lamin login`, then `python scan_obs_columns.py all` in `candidates/`.

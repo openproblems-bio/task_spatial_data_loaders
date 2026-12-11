@@ -1,0 +1,28 @@
+{
+  "uid": "NAxSWwh0u0gLFl320000",
+  "paper_read": "full text",
+  "paper_url": "https://link.springer.com/article/10.1007/s11306-017-1252-5",
+  "ground_truth": [],
+  "resources": [
+    {
+      "what": "MetaboLights study with the massPix test data (test_POS.imzML + .ibd, mouse cerebellum, positive mode); raw spectra only",
+      "url": "https://www.ebi.ac.uk/metabolights/MTBLS487",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "massPix R package repo; README describes test_POS as two files (imzML + ibd) and outputs such as k-means Cluster.csv, no region labels",
+      "url": "https://github.com/hallz/massPix",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "no",
+  "verdict_reason": "This is a software paper (massPix) whose test data is a raw mouse cerebellum MSI scan; regions are only shown via an H&E figure and unsupervised PCA/k-means, with no author-made pixel labels deposited.",
+  "evidence_quote": "15 micron tissue sections of wild type mouse cerebellum",
+  "evidence_url": "https://link.springer.com/article/10.1007/s11306-017-1252-5",
+  "label_columns_match": null,
+  "notes": "Tissue is cerebellum specifically (input says brain). The paper names three cerebellar regions (white matter, granular layer, molecular layer) from an adjacent H&E section in Fig. 2a, but only as a visual comparison to k-means clusters. The MetaboLights page itself did not render (JavaScript app) and the MetaboLights API was rate-limited by the fetch service, so the file list was not seen directly; deposit contents are taken from the paper and the GitHub README (read via raw.githubusercontent.com/hallz/massPix/master/README.md). Quote was relayed by the fetch tool."
+}

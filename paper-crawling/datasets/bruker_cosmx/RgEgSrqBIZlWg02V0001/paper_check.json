@@ -1,0 +1,40 @@
+{
+  "uid": "RgEgSrqBIZlWg02V0001",
+  "paper_read": "full text",
+  "paper_url": "https://academic.oup.com/ajrcmb/article/74/5/632/8438694",
+  "ground_truth": [
+    {
+      "kind": "cell types",
+      "made_by": "authors, computational",
+      "description": "19 per-cell types from semi-supervised clustering against a published 10x IPF/control single-cell reference; the text read does not describe manual review, renaming or merging of clusters.",
+      "where_in_paper": "Abstract and Methods (spatial transcriptomics analysis)"
+    },
+    {
+      "kind": "segmentation",
+      "made_by": "pipeline or vendor",
+      "description": "Cell segmentation by the NanoString/CosMx CellPose-based algorithm, with no manual correction described.",
+      "where_in_paper": "Methods (CosMx processing)"
+    },
+    {
+      "kind": "spatial domains",
+      "made_by": "authors, computational",
+      "description": "Niches from mclust on cell-neighbourhood composition, used to pick airway-rich FOVs (11 of 43); a lung pathologist chose which FOVs to image on H&E but no per-cell or per-region pathologist labels are described.",
+      "where_in_paper": "Methods (FOV selection, niche analysis)"
+    }
+  ],
+  "resources": [
+    {
+      "what": "GEO series landing page named in the paper's data availability statement (file list could NOT be read, see notes)",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE282639",
+      "direct_download": false,
+      "url_seen": false,
+      "filename": null
+    }
+  ],
+  "verdict": "could not tell",
+  "verdict_reason": "The paper describes only reference-guided clustering, vendor segmentation and computed niches (leans 'no'), but the GEO deposit could not be opened to check for an annotation file.",
+  "evidence_quote": "identified 19 cell types via semi-supervised clustering",
+  "evidence_url": "https://academic.oup.com/ajrcmb/article/74/5/632/8438694",
+  "label_columns_match": null,
+  "notes": "GEO (GSE282639 and GSM8647889) returned a captcha page or a fetch-service rate limit on every try, so the deposit file list was not seen; the paper gives the accession GSE282639 but the URL itself is taken from the input, not from a fetched page. Only the first 100,000 characters of the article page were read (methods and data availability were inside that part; an online supplement with fuller methods may exist and was not read). Analysis code is available on request only, no repository. Study has 43 FOVs from 13 control and 15 IPF subjects; this dataset is one control FOV (SUBJECT13, Block_1_FOV_6). If the 19 cell type labels are in the GEO metadata they are reference-guided cluster labels, not manually curated ones."
+}

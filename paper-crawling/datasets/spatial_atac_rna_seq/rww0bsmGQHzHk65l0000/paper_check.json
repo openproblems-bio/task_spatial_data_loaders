@@ -1,0 +1,55 @@
+{
+  "uid": "rww0bsmGQHzHk65l0000",
+  "paper_read": "full text",
+  "paper_url": "https://www.nature.com/articles/s41586-023-05795-1",
+  "ground_truth": [
+    {
+      "kind": "cell types",
+      "made_by": "authors, computational",
+      "description": "Per-pixel cell type labels from Seurat label transfer of reference scRNA-seq/scATAC-seq atlases; the dominant type is assigned to each 20 um pixel (no manual curation described).",
+      "where_in_paper": "Methods, 'Integrative data analysis and cell type identification'"
+    },
+    {
+      "kind": "spatial domains",
+      "made_by": "authors, computational",
+      "description": "Unsupervised RNA / ATAC / joint clusters per pixel (Seurat, Signac, ArchR), matched to anatomy by comparison with Nissl-stained sections; the hemisphere was also divided into seven tissue regions from RNA clusters plus anatomical annotation for a correlation analysis.",
+      "where_in_paper": "Methods, 'Data analysis' / clustering and 'Correlation analysis'"
+    }
+  ],
+  "resources": [
+    {
+      "what": "GEO series (ATAC part) for this sample; file list could NOT be read (GEO blocked the fetch)",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE205052",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "UCSC Cell Browser for the paper; sub-dataset 'Mouse P21 spatial RNA+ATAC' (brain-spatial-omics/p21, 2,373 spots = this dataset's n_obs) carries only unnamed clusters: RNA_clusters R0-R8, ATAC_clusters C0-C8, Joint_clusters J0-J8",
+      "url": "https://brain-spatial-omics.cells.ucsc.edu",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "Per-spot metadata table of that UCSC sub-dataset (cell_id + the three unnamed cluster columns); URL built from the Cell Browser pattern, not opened",
+      "url": "https://cells.ucsc.edu/brain-spatial-omics/p21/meta.tsv",
+      "direct_download": true,
+      "url_seen": false,
+      "filename": "brain-spatial-omics_p21_meta.tsv"
+    },
+    {
+      "what": "Analysis code (preprocessing, visualization); README mentions no annotation files",
+      "url": "https://github.com/di-0579/Spatial_epigenome-transcriptome_co-sequencing",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "could not tell",
+  "verdict_reason": "Paper was read and describes only unsupervised clusters and automated label transfer, but the GEO deposit page could not be opened, so the file list is unverified.",
+  "evidence_quote": "if more than one cell type was presented in one pixel",
+  "evidence_url": "https://www.nature.com/articles/s41586-023-05795-1",
+  "label_columns_match": null,
+  "notes": "Leaning 'no': everything found is computational (numbered clusters, label transfer); no manual cell types, no segmentation (unit is a 20 um pixel holding roughly 1-3 cells), no pathologist/region annotation file. GEO (www.ncbi.nlm.nih.gov) returned a reCAPTCHA interstitial / fetch-service rate limit on every attempt, so GSE205052 supplementary files were not checked; the paper cites the SuperSeries GSE205055. The UCSC p21 sub-dataset matches this sample by spot count only (2,373); identity not otherwise confirmed. UCSC labels the sample P21, paper says P22."
+}

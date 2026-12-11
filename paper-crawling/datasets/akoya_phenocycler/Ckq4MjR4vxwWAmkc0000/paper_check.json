@@ -1,0 +1,55 @@
+{
+  "uid": "Ckq4MjR4vxwWAmkc0000",
+  "paper_read": "full text",
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11291146",
+  "ground_truth": [
+    {
+      "kind": "segmentation",
+      "made_by": "authors, computational",
+      "description": "Whole-cell segmentation of the CODEX images with Cellpose (cyto model), run by the authors; no manual correction described.",
+      "where_in_paper": "Methods, CODEX data analysis (bioRxiv preprint version)"
+    },
+    {
+      "kind": "cell types",
+      "made_by": "authors, manual",
+      "description": "Seurat clusters of per-cell protein intensities (arcsinh, RPCA integration, resolution 0.4) named by hand from marker expression, with cell types and regions assigned using the Allen Brain Atlas as reference.",
+      "where_in_paper": "Methods, CODEX data analysis (bioRxiv preprint version)"
+    }
+  ],
+  "resources": [
+    {
+      "what": "Raw CODEX image of this sample (595 MB); no masks or labels",
+      "url": "https://zenodo.org/records/17121652/files/Codex_P2_S1.qptiff?download=1",
+      "direct_download": true,
+      "url_seen": false,
+      "filename": "Codex_P2_S1.qptiff"
+    },
+    {
+      "what": "Zenodo record: 18 CODEX images (.qptiff/.tif), LPC5_saggital.tif and a zip of the code repository; no segmentation or annotation files listed",
+      "url": "https://zenodo.org/records/17121652",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "Analysis code repository linked from the Zenodo record and the paper (not opened)",
+      "url": "https://github.com/di-0579/spatial_tri-omics",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "Authors' data browser for the study",
+      "url": "https://spatial-omics.yale.edu/",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "likely",
+  "verdict_reason": "The paper describes Cellpose segmentation and manually named clusters for the CODEX data, but the Zenodo deposit holds only raw images and a code zip, no masks or labels.",
+  "evidence_quote": "manually annotated based on their highly expressed markers",
+  "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11291146",
+  "label_columns_match": null,
+  "notes": "The input DOI is the Zenodo record itself; the paper is Zhang et al., Nature 2025 (10.1038/s41586-025-09663-y, PMID 41193846), whose page did not load, so methods were read from the bioRxiv preprint on PMC (10.1101/2024.07.28.605493) and may differ from the published version. The preprint's data availability names GEO/EGA without accessions and does not mention the CODEX deposit. Contents of spatial_tri-omics-v0.2.0.zip (300 kB, code release) and the GitHub repository could not be checked (fetch service rate limit, twice); they are too small to hold masks but could hold annotation tables. Whether P2_S1 specifically was segmented and annotated is not stated. The quote came through the fetch tool's reading of the page, check the wording before reuse."
+}

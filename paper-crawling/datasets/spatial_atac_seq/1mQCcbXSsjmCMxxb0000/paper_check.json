@@ -1,0 +1,55 @@
+{
+ "uid": "1mQCcbXSsjmCMxxb0000",
+ "paper_read": "full text",
+ "paper_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12217551/fullTextXML",
+ "ground_truth": [
+  {
+   "kind": "spatial domains",
+   "made_by": "pipeline or vendor",
+   "description": "Unsupervised ArchR clustering of pixels (6-8 unnamed numbered clusters); the text only remarks that some clusters coincide with cerebellum or cortex.",
+   "where_in_paper": "Results, mouse brain section (Fig. 2a); Methods 'Data preprocessing'"
+  },
+  {
+   "kind": "cell types",
+   "made_by": "pipeline or vendor",
+   "description": "Per-pixel cell type scores by Seurat label transfer (FindTransferAnchors/TransferData) from the mousebrain.org scRNA-seq atlas onto the gene score matrix.",
+   "where_in_paper": "Methods, 'Chromatin dynamics analysis and cell type identification'; Fig. 2e,f"
+  }
+ ],
+ "resources": [
+  {
+   "what": "Fragments file for this sample (FFPE mouse brain S4 replicate 1), no labels",
+   "url": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8831nnn/GSM8831026/suppl/GSM8831026_FFPE_S4_1.fragments.tsv.gz",
+   "direct_download": true,
+   "url_seen": true,
+   "filename": "GSM8831026_FFPE_S4_1.fragments.tsv.gz"
+  },
+  {
+   "what": "Spatial folder for this sample (tissue image, positions), no labels",
+   "url": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8831nnn/GSM8831026/suppl/GSM8831026_FFPE_S4_1_spatial.tar.gz",
+   "direct_download": true,
+   "url_seen": true,
+   "filename": "GSM8831026_FFPE_S4_1_spatial.tar.gz"
+  },
+  {
+   "what": "GEO series landing page",
+   "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278007",
+   "direct_download": false,
+   "url_seen": true,
+   "filename": null
+  },
+  {
+   "what": "Analysis code (pixel-on-tissue script and pipeline); code only as far as the paper says",
+   "url": "https://github.com/PengfeiGuo0123/Spatial-FFPE-ATAC-seq",
+   "direct_download": false,
+   "url_seen": true,
+   "filename": null
+  }
+ ],
+ "verdict": "no",
+ "verdict_reason": "Paper only has unnamed unsupervised clusters and automated scRNA-seq label transfer, and GEO holds only fragments and spatial files.",
+ "evidence_quote": "We next sought to identify cell types by using unsupervised clustering",
+ "evidence_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12217551/fullTextXML",
+ "label_columns_match": null,
+ "notes": "No segmentation (50 um grid pixels). No cluster or label-transfer table is deposited; the GitHub/Zenodo (10.5281/zenodo.15425611) code record was not opened, the paper describes it as the analysis pipeline. nature.com article page could not be fetched; full text read from Europe PMC (open access). GEO series and sample records were read in GEO's text view (acc.cgi?...&form=text) because the HTML page returned a browser check to WebFetch."
+}

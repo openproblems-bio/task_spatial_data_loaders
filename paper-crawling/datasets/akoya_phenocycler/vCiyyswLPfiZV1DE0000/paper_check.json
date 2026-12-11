@@ -1,0 +1,61 @@
+{
+  "uid": "vCiyyswLPfiZV1DE0000",
+  "paper_read": "full text",
+  "paper_url": "https://www.huber.embl.de/pub/pdf/MeyerBender-biorxiv-2025.pdf",
+  "ground_truth": [
+    {
+      "kind": "segmentation",
+      "made_by": "authors, computational",
+      "description": "Cell masks for the TMA cores from Cellpose (cyto3) on the DAPI channel, filtered by area (50-300 px) and expanded by 2 px; run by the authors, no manual correction described.",
+      "where_in_paper": "Methods (segmentation of TMAs); repeated in the BioImage Archive study description"
+    },
+    {
+      "kind": "cell types",
+      "made_by": "authors, computational",
+      "description": "Major cell types from per-marker quantile thresholds and highest-marker assignment, with the thresholds checked by eye against the images and adjusted by the authors (Sup. Table 3).",
+      "where_in_paper": "Methods (cell type prediction / thresholding); BioImage Archive study description"
+    },
+    {
+      "kind": "spatial domains",
+      "made_by": "authors, computational",
+      "description": "Cellular neighborhoods from cell type composition within a 25 um radius, k-means with k=7, clusters named manually by the authors.",
+      "where_in_paper": "Methods (neighborhood analysis); BioImage Archive study description"
+    }
+  ],
+  "resources": [
+    {
+      "what": "BioImage Archive study S-BIAD2100: Phenocycler images of TMAs and whole slides stored as zarr (xarray / spatialproteomics objects); file list not inspected",
+      "url": "https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD2100",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "Study metadata via BioStudies API (names the file list spatialproteomics_biostudies_filelist_3.json)",
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD2100",
+      "direct_download": false,
+      "url_seen": false,
+      "filename": null
+    },
+    {
+      "what": "File list of the study (not opened: fetch service rate limit, twice)",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-BIAD2100/spatialproteomics_biostudies_filelist_3.json",
+      "direct_download": true,
+      "url_seen": false,
+      "filename": "spatialproteomics_biostudies_filelist_3.json"
+    },
+    {
+      "what": "spatialproteomics code (analysis toolbox the zarr objects are made with)",
+      "url": "https://github.com/sagar87/spatialproteomics",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "likely",
+  "verdict_reason": "Paper and deposit description give author-run Cellpose segmentation, threshold-based cell types with manual threshold checks and named neighborhoods, but I could not open the file list to confirm that the LN_2_1 zarr holds these layers.",
+  "evidence_quote": "manually cross-checked the images with the cell type predictions",
+  "evidence_url": "https://www.huber.embl.de/pub/pdf/MeyerBender-biorxiv-2025.pdf",
+  "label_columns_match": null,
+  "notes": "Paper read as the PDF copy on the Huber group site (bioRxiv DOI page did not load); the quote came through the fetch tool's reading of that PDF, check the wording before reuse. The rendered BioStudies page showed only 'Loading...', so study details come from the BioStudies API JSON (URL built by pattern). File list could not be opened (rate limit of the fetch service, not the site), so per-core contents of the zarr (segmentation, cell type labels, neighborhoods) are unconfirmed; spatialproteomics objects normally carry segmentation and labels and the input already records a depositor segmentation with 8856 cells. The paper PDF has no data availability statement naming the accession; the link runs from the deposit to the paper. Segmentation is plain Cellpose output, cell types are gating-style thresholds, not manual per-cell labels. Paper is a software preprint, data from 132 patients."
+}

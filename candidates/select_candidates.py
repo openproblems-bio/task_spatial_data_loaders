@@ -2,7 +2,7 @@
 
 Run:  python select_candidates.py
 Reads the catalog (no login needed), obs_columns.csv (written by scan_obs_columns.py) and paper_checks.csv
-(the datasets whose paper was read, from the branch paper-check).
+(the datasets whose paper was read, see paper-crawling/).
 Writes candidates.csv and candidates.md.
 """
 

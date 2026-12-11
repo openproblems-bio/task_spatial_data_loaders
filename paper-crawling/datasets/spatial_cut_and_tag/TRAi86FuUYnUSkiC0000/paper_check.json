@@ -1,0 +1,42 @@
+{
+ "uid": "TRAi86FuUYnUSkiC0000",
+ "paper_read": "full text",
+ "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612972",
+ "ground_truth": [
+  {
+   "kind": "spatial domains",
+   "made_by": "pipeline or vendor",
+   "description": "Unsupervised clustering of the 20 um olfactory bulb pixels; the text relates two clusters (C1, C2) to the glomerular and granular layers, checked against Allen atlas in situ images.",
+   "where_in_paper": "Main text, olfactory bulb paragraph and Fig. 3"
+  }
+ ],
+ "resources": [
+  {
+   "what": "Fragments file for OB 20 um H3K27me3, no labels",
+   "url": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5028nnn/GSM5028441/suppl/GSM5028441_OB_H3K27me3_20um.fragments.tsv.gz",
+   "direct_download": true,
+   "url_seen": true,
+   "filename": "GSM5028441_OB_H3K27me3_20um.fragments.tsv.gz"
+  },
+  {
+   "what": "Spatial folder for this sample (image, positions), no labels",
+   "url": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5028nnn/GSM5028441/suppl/GSM5028441_spatial.tar.gz",
+   "direct_download": true,
+   "url_seen": true,
+   "filename": "GSM5028441_spatial.tar.gz"
+  },
+  {
+   "what": "GEO series landing page",
+   "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165217",
+   "direct_download": false,
+   "url_seen": true,
+   "filename": null
+  }
+ ],
+ "verdict": "no",
+ "verdict_reason": "The olfactory bulb sample only has unsupervised clusters loosely matched to layers in the text, and GEO holds only fragments and spatial files.",
+ "evidence_quote": "Unsupervised clustering analysis and spatial distribution of each cluster",
+ "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612972",
+ "label_columns_match": null,
+ "notes": "Read as the PMC author manuscript through WebFetch (stored copy, answered by a small model, which also relayed the quote); the Supplemental Materials and Methods were not available, so detailed analysis methods were not read. The paper picks 20 um pixels holding a single nucleus from DAPI images, but describes no segmentation output and none is deposited. Label transfer from scRNA-seq was used for other samples (E11 embryo, brain), not this one. Code is on Zenodo (dyxmvp/spatial-CUT-Tag), not opened. GEO series and sample records were read in GEO's text view (acc.cgi?...&form=text) because the HTML page returned a browser check to WebFetch."
+}

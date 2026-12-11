@@ -1,0 +1,42 @@
+{
+  "uid": "vVWAK4Ji1A5Fpg360000",
+  "paper_read": "full text",
+  "paper_url": "https://www.biorxiv.org/content/10.64898/2025.12.06.692770v1.full",
+  "ground_truth": [
+    {
+      "kind": "cell types",
+      "made_by": "authors, computational",
+      "description": "Per-cell cell type labels assigned by label transfer from the same lab's earlier hypothalamus annotations, plus deep-learning integration with the Allen Brain Atlas and a P65 hypothalamus snRNA-seq atlas; no manual checking is described in the text I could read.",
+      "where_in_paper": "Results (MERFISH section); the HTML full text has no Methods section"
+    }
+  ],
+  "resources": [
+    {
+      "what": "Zip with merfish_adata.h5ad (AnnData, all sections); obs has a per-cell cellType column, centroids x/y/z, section, batch, condition, ignoreCell",
+      "url": "https://zenodo.org/records/18011834",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "Same file, direct download built from the usual Zenodo pattern (3.9 GB, md5 f7d3ccf0459c91b014210b6e92567951)",
+      "url": "https://zenodo.org/records/18011834/files/merfish_adata.zip?download=1",
+      "direct_download": true,
+      "url_seen": false,
+      "filename": "merfish_adata.zip"
+    },
+    {
+      "what": "Authors' MERFISH processing code (may show how segmentation and label transfer were run; not opened)",
+      "url": "https://github.com/Dulac-Lab/Brain-immune-interactions",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "yes",
+  "verdict_reason": "The Zenodo h5ad carries a per-cell cellType label from the authors, but it comes from label transfer, so whether it counts as 'made or checked by people' needs a human decision.",
+  "evidence_quote": null,
+  "evidence_url": null,
+  "label_columns_match": "The Zenodo description lists an obs column 'cellType', which fits the SpatialData-DB column 'celltype' (case differs) and the label-transfer cell types described in the paper.",
+  "notes": "Weak 'yes': labels are label-transferred (automated) from the lab's own earlier annotations; I found no statement of manual curation. The bioRxiv HTML had no Methods section (ends at 'Supporting information'), so segmentation method is unknown and the DB's 'vendor' segmentation source could not be checked. No segmentation masks/boundaries and no brain-region labels are in the deposit description (centroids only). The paper's data statement points to a Dryad link marked not-for-publication, not to Zenodo, and the Zenodo page links no paper; the match rests on the description. The doi.org link itself could not be fetched; the bioRxiv URL was built from the DOI. An 'ignoreCell' flag exists and should probably be applied."
+}

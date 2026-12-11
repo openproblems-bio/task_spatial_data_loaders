@@ -2,129 +2,251 @@ id: spatialdata_db/zouT5YzLMw0ZjMU80000
 metadata:
   dataset_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280895
   dataset_reference: [10.1038/s41586-024-08466-x]
-  dataset_source_id: ["geo:GSE280895"]
+  dataset_source_id: ["geo:GSE280895", "geo:GSM8607203", "bioproject:PRJNA1181004"]
   dataset_license: NOASSERTION
   dataset_data_access: not_applicable
-  dataset_genome_reference: not_applicable
+  dataset_genome_reference: not_reported
   dataset_gene_annotation: not_reported
-  dataset_cell_filtering: not_reported
+  dataset_gene_panel: Xenium mouse 350-gene panel
+  dataset_cell_filtering: author_filtered
   counts_source: author
   counts_source_description: >-
-    Transcript counts per cell of the authors' own segmentation (nuclei with Cellpose, cell boundaries with Baysor),
-    as in the processed table they deposited.
+    The authors segmented nuclei with Cellpose and predicted the cell boundaries with Baysor from transcript identity
+    and position, and deposited the resulting raw per-cell transcript counts as an AnnData object.
   positions_source: author
   positions_source_description: >-
-    Positions of the cells that the authors segmented with Baysor; SpatialData-DB stores them as the `cells` shapes.
+    The positions are the per-cell coordinates of the cells that the authors segmented with Cellpose and Baysor, taken
+    from the processed AnnData object they deposited.
   cell_type_source: author
   cell_type_method: both
   cell_type_source_description: >-
-    The authors clustered the cells, assigned cell types with classifiers as a first pass and refined them by hand
-    using marker genes.
+    The authors clustered the cells, used Celltypist and GeneFormer for a first-pass cell type assignment and then
+    refined the labels by hand from the expression of marker genes, into a class, type and subtype hierarchy.
 evidence:
+  dataset_url:
+    - quote: "!Series_geo_accession = GSE280895"
+      url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280895/soft/GSE280895_family.soft.gz
   dataset_reference:
-    - quote: "Tissue-resident memory CD8 T cell diversity is spatiotemporally imprinted"
-      url: https://pubmed.ncbi.nlm.nih.gov/39843748/
+    - quote: "Sequencing data and spatial transcriptomics data are deposited in the Gene Expression Omnibus (GEO) at GSE279254 (VisiumHD), GSE279255 (single-nucleus RNA-seq) and GSE280895 (Xenium and MERSCOPE)."
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
+    - quote: "The online version contains supplementary material available at 10.1038/s41586-024-08466-x."
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
   dataset_source_id:
-    - quote: "PROVIDER: GSE280895 | GEO | 2024/11/11"
-      url: https://omicsdi.org/dataset/geo/GSE280895
+    - quote: "!Series_geo_accession = GSE280895"
+      url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280895/soft/GSE280895_family.soft.gz
+    - quote: "!Sample_geo_accession = GSM8607203"
+      url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280895/soft/GSE280895_family.soft.gz
+    - quote: "!Series_relation = BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1181004"
+      url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280895/soft/GSE280895_family.soft.gz
+  dataset_gene_panel:
+    - quote: "For the Xenium mouse 350-gene panel, 79 SI canonical cell type marker genes were compiled from existing literature and Xist, a marker for transferred female P14 CD8 T cells."
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
+    - quote: "This analysis provided in situ measurements of 350 genes on 1.8 million cells over four timepoints, with highly correlated biological duplicates"
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
+  dataset_cell_filtering:
+    - quote: "All cells with n < 8 nuclear transcripts, n < 20 total transcripts or n > 800 total transcripts were filtered out before downstream processing."
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
+    - quote: "Baysor segmentations containing no nuclei were filtered out, and segmentations containing multiple nuclei were split by assigning transcripts to the nearest nucleus centroid in the segmentation boundary."
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
   counts_source:
-    - quote: "Cell boundaries were predicted using the nuclear staining and transcript positions using Baysor"
-      url: https://kb.yeolab.com/dataset/1137/
+    - quote: "Cell nuclei were segmented using Cellpose 2.0 (Pachitariu et al. 2022). Cell boundaries were predicted using the nuclear staining and transcript positions using Baysor (Petukhov et al. 2021). Experiments were integrated using scVI (Lopez et al 2018). Celltypes were assigned manually, and the processed object is stored as an Anndata object in h5ad format containing both metadata and raw gene expression counts (Wolf et al 2018)."
+      url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280895/soft/GSE280895_family.soft.gz
+    - quote: "Baysor segmentations containing no nuclei were filtered out, and segmentations containing multiple nuclei were split by assigning transcripts to the nearest nucleus centroid in the segmentation boundary."
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
   positions_source:
-    - quote: "Cell boundaries were predicted using the nuclear staining and transcript positions using Baysor"
-      url: https://kb.yeolab.com/dataset/1137/
+    - quote: "Cell nuclei were segmented using Cellpose 2.0 (Pachitariu et al. 2022). Cell boundaries were predicted using the nuclear staining and transcript positions using Baysor (Petukhov et al. 2021). Experiments were integrated using scVI (Lopez et al 2018). Celltypes were assigned manually, and the processed object is stored as an Anndata object in h5ad format containing both metadata and raw gene expression counts (Wolf et al 2018)."
+      url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280895/soft/GSE280895_family.soft.gz
   cell_type_source:
-    - quote: "manual refinement based on the expression of cell type marker genes"
-      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10996520
+    - quote: "Celltypes were assigned manually, and the processed object is stored as an Anndata object in h5ad format containing both metadata and raw gene expression counts (Wolf et al 2018)."
+      url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280895/soft/GSE280895_family.soft.gz
+    - quote: "with further manual refinement based on the expression of cell type marker genes to define cell types in a class > type > subtype hierarchy"
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
   cell_type_method:
-    - quote: "manual refinement based on the expression of cell type marker genes"
-      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10996520
+    - quote: "with further manual refinement based on the expression of cell type marker genes to define cell types in a class > type > subtype hierarchy"
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
+    - quote: "Leiden clustering was performed on the scVI learned embeddings using scanpy.tl.leiden with a resolution of 1, and every Leiden cluster was further subclustered at a resolution of 1.2."
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
 annotation_candidates:
   - column: Subtype
-    what: Finest level of the authors' cell type hierarchy (Class > Type > Subtype); proposed as `cell_type`
+    what: >-
+      Finest level of the authors' cell type hierarchy, 36 labels such as Enterocyte_1, Cd8_T-Cell_P14 and Goblet;
+      the candidate for cell_type, so its provenance is cell_type_* in metadata
     source: author
     method: both
     evidence:
-      - quote: "manual refinement based on the expression of cell type marker genes"
-        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10996520
+      - quote: "with further manual refinement based on the expression of cell type marker genes to define cell types in a class > type > subtype hierarchy"
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
+      - quote: "enabling the identification of 36 distinct cell types, including P14 CD8 T cells"
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
   - column: Type
-    what: Middle level of the authors' cell type hierarchy
+    what: Middle level of the authors' cell type hierarchy, 16 labels such as Epithelial_Absorptive, Myeloid and NK
     source: author
     method: both
     evidence:
-      - quote: "manual refinement based on the expression of cell type marker genes"
-        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10996520
+      - quote: "with further manual refinement based on the expression of cell type marker genes to define cell types in a class > type > subtype hierarchy"
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
   - column: Class
-    what: Coarsest level of the authors' cell type hierarchy
+    what: Coarsest level of the authors' cell type hierarchy, 4 labels (Epithelial, Immune, Stromal, Neuronal)
     source: author
     method: both
     evidence:
-      - quote: "manual refinement based on the expression of cell type marker genes"
-        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10996520
+      - quote: "with further manual refinement based on the expression of cell type marker genes to define cell types in a class > type > subtype hierarchy"
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
   - column: Immunocentric_Type
-    what: A further cell type grouping; no page read here says how it was made
+    what: >-
+      A further grouping of the cell types into 23 labels, immune types kept fine and others collapsed; no page read
+      in this session says how it was made
     source: author
     method: unknown
   - column: leiden
-    what: Cluster numbers, by the name of the column from Leiden clustering (unlabelled, not cell types)
+    what: Leiden cluster of the cell on the joint scVI embedding, 19 unlabelled numbers
     source: author
     method: algorithmic
+    evidence:
+      - quote: "Leiden clustering was performed on the scVI learned embeddings using scanpy.tl.leiden with a resolution of 1, and every Leiden cluster was further subclustered at a resolution of 1.2."
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
   - column: Sub_leiden
-    what: Sub-cluster numbers, by the name of the column (unlabelled, not cell types)
+    what: Subcluster of the Leiden cluster, 212 unlabelled numbers such as 7_5
     source: author
     method: algorithmic
+    evidence:
+      - quote: "Leiden clustering was performed on the scVI learned embeddings using scanpy.tl.leiden with a resolution of 1, and every Leiden cluster was further subclustered at a resolution of 1.2."
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
+  - column: crypt_villi_axis
+    what: >-
+      Continuous position of the cell on the crypt-villus axis (distance to the base of the basal membrane, z-scored
+      within a segmented villus, or predicted by a neural network); not a categorical spatial domain
+    source: author
+    method: algorithmic
+    evidence:
+      - quote: "To calculate the crypt–villus axis, a fine-tuned Cellpose model was used to segment villi on the basis of WGA staining in Xenium samples and cell spatial positions in MERSCOPE samples."
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
+  - column: predicted_longitudinal
+    what: >-
+      Continuous position of the cell along the gastrointestinal tract, predicted by a neural network from
+      transcriptional neighbourhoods; not a categorical spatial domain
+    source: author
+    method: algorithmic
+    evidence:
+      - quote: "In datasets with atypical morphology, longitudinal axis values for each cell were predicted using a deep neural network trained on a feature space of transcriptional neighbourhood decomposition latent factors and multiline segments marking the base of the basal membrane, the top of each villus and the middle of each villus."
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
+  - column: epithelial_distance
+    what: Continuous normalised distance of the cell to the nearest epithelial cells; not a categorical spatial domain
+    source: author
+    method: algorithmic
+    evidence:
+      - quote: "To calculate the epithelial axis, the mean distance from each cell to the five nearest epithelial cells was divided by the mean distance to the five nearest cells of any cell type."
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
+  - column: epithelial_distance_clipped
+    what: The same distance, z-score scaled and clipped at an upper bound
+    source: author
+    method: algorithmic
+    evidence:
+      - quote: "The resulting values were z-score scaled and clipped at an upper bound to align epithelial distances between the villus and basal membrane."
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11903307/
+  - column: not_removed_from_longitudinal
+    what: >-
+      Boolean flag, true for 197,900 of the 198,887 cells; no page read in this session describes it, the name
+      suggests cells dropped from the longitudinal axis analysis
+    source: author
+    method: unknown
+suggested_obs:
+  organism_ontology_term_id:
+    value: "NCBITaxon:10090"
+    label: Mus musculus
+    evidence:
+      - quote: "!Sample_organism_ch1 = Mus musculus"
+        url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280895/soft/GSE280895_family.soft.gz
+      - quote: "Mus musculus"
+        url: https://www.ebi.ac.uk/ols4/api/ontologies/ncbitaxon/terms?obo_id=NCBITaxon:10090
+  assay_ontology_term_id:
+    value: "EFO:0022615"
+    label: 10x Xenium
+    evidence:
+      - quote: "Spatial transcriptomics (Xenium) of mouse small intestine at day 6, 8, 30 and 90 after infection with LCMV and adoptive transfer of P14 CD8 T cells."
+        url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280895/soft/GSE280895_family.soft.gz
+      - quote: "Xenium is a spatial profiling technology from 10x Genomics that utilizes high-resolution imaging to simultaneously analyze the expression of hundreds of RNA targets within a single tissue section."
+        url: https://www.ebi.ac.uk/ols4/api/ontologies/efo/terms?obo_id=EFO:0022615
+  tissue_ontology_term_id:
+    value: "UBERON:0002108"
+    label: small intestine
+    evidence:
+      - quote: "tissue: Small Intestine"
+        url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280895/soft/GSE280895_family.soft.gz
+      - quote: "Subdivision of digestive tract that connects the stomach to the large intestine and is where much of the digestion and absorption of food takes place"
+        url: https://www.ebi.ac.uk/ols4/api/ontologies/uberon/terms?obo_id=UBERON:0002108
 notes: |
-  Pilot audit, written in a chat session on 2026-12-09 with one short quoted phrase per page. It tests the adapted
-  brief and is thinner than an audit of openproblems-bio/datasets. Rerun it with the agent before anything is
-  published from it.
+  The dataset. The store is one Xenium section of GSE280895: GSM8607203, "Mouse_SI_day8_rep2_Xenium", small
+  intestine of a C57BL/6 mouse 8 days after LCMV infection ("timepoint: day 8 after infection"). It holds a table of
+  198,887 cells x 350 genes and one shapes element, `cells`, whose geometries are points with a constant radius of
+  5.0 (the `radius` column is 5.0 everywhere), so the only spatial item is `positions`. There is no image, no
+  transcripts element, no segmentation and no transcript assignment in the store, so those items are left out of
+  `metadata` even though the authors made a Cellpose/Baysor segmentation and GEO ships the transcript table of this
+  sample separately (GSM8607203_day8_SI_r2_transcripts.parquet.gz). The constant radius is a default of the re-host,
+  not a measurement; if a maintainer wants cell outlines, they are not in this store.
 
-  Pages read: the catalog row (release 2026-11-26) and the row of obs_columns.csv; kb.yeolab.com/dataset/1137/, a
-  copy of the GEO series record GSE280895 (status, overall design, files, processing steps); the bioRxiv preprint
-  version 1 on PubMed Central (PMC10996520); the PubMed record 39843748; a search result of omicsdi.org.
+  Pages read in this session: the GEO record of the series and of all its samples, read as the SOFT family file at
+  https://ftp.ncbi.nlm.nih.gov/geo/series/GSE280nnn/GSE280895/soft/GSE280895_family.soft.gz (the HTML record at
+  https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280895 and every other page on www.ncbi.nlm.nih.gov answered
+  a reCAPTCHA challenge instead of the record, so every GEO quote cites the SOFT file, which carries the same text);
+  the FTP listings of the series' soft/ and suppl/ directories; the full text of the paper on PubMed Central
+  (PMC11903307), read through the PMC efetch service; the OLS4 term endpoints quoted above. The store itself was
+  read (elements, table columns, values, var).
 
-  Pages not read: the GEO records of GSE280895 and GSM8607203 (a browser check answers WebFetch, the FTP listing is
-  disallowed), the published article (nature.com refused the fetch), Europe PMC (rate limit of the fetch service).
-  The store itself (the session cannot reach its S3 bucket): what is said about its elements is from `sdata_repr`.
+  Licence. Neither the GEO record nor the paper states a licence or terms of use for the data, so
+  `dataset_license` is NOASSERTION and `dataset_license_url` is left out. The GEO disclaimer page that the catalog
+  points at could not be read in this session (reCAPTCHA), so its wording is unconfirmed. The article itself is CC BY
+  4.0 ("This article is licensed under a Creative Commons Attribution 4.0 International License"), which covers the
+  publication, not the deposited data.
 
-  Sample: the catalog maps this store to GSM8607203, "Mouse_SI_day8_rep2_Xenium". No sample-level page was read, so
-  geo:GSM8607203 is not in dataset_source_id. The series has 17 samples and five processed h5ad files, among them
-  GSE280895_timecourse.h5ad; the columns of the table (batch, leiden, Class, Type, Subtype, crypt_villi_axis) suggest
-  the store is one sample cut out of that file. Not confirmed.
+  Genome reference and gene annotation. Xenium is a probe-based in situ assay; neither the GEO record nor the paper
+  names a genome assembly or a gene annotation for the panel or the counts, so both are `not_reported`. The Ensembl
+  gene ids in the store's `var` were added by SpatialData-DB (release 116 per its own provenance), not by the source.
 
-  Reference: the GEO copy lists the Nature article (PMID 39843748) as the citation of the series. The evidence entry
-  only shows the title on PubMed. The methods quoted here are from the preprint of March 2024, which names no
-  accession; the published Methods may differ.
+  Gene panel. The paper calls it the "Xenium mouse 350-gene panel", a custom panel the authors designed with
+  PERSIST; the store has exactly 350 features, and the time course (day 6, 8, 30, 90) is the 350-gene experiment.
+  The 480-gene panel named in the paper was used for the uninfected samples, not for this one.
 
-  Licence: no licence for the data on the GEO copy or in the preprint. The preprint itself is CC BY-NC-ND 4.0, which
-  covers the article. NOASSERTION, as in the vannan2025 audit of openproblems-bio/datasets.
+  Cell types. `Subtype` is the candidate for `cell_type`: it has 36 labels and the paper reports "the identification
+  of 36 distinct cell types" for this time course, so it is the level the paper calls cell types. `Type` (16) and
+  `Class` (4) are the coarser levels of the same hierarchy; the maintainer decides which level becomes `cell_type`
+  and which are kept as annotation columns. The values were not mapped to an ontology, so no `cell_type_ontology`
+  suggestion is made.
 
-  Found but not quoted in this pilot, so not claimed in metadata:
-  - Cell filtering: the preprint's Methods describe removing cells below and above transcript thresholds and Baysor
-    cells without a nucleus. With that sentence quoted, dataset_cell_filtering is author_filtered.
-  - Gene panel: the preprint describes a fully custom 350-gene mouse panel without a base panel. The table has 350
-    features. dataset_gene_panel is left out.
-  - Nuclei: the GEO copy and the preprint say Cellpose (a fine-tuned model on the DAPI images).
+  Batch. The table has a `batch` column, but it has the single value "day8_SI_r2": this store is one section, so a
+  batch label would be constant. If sections of this study are ever loaded together, `batch` is the column to use
+  (it names the sample, as GEO names it in the supplementary file of GSM8607203).
 
-  Elements: the store has `cells` (shapes, 198,887) and `table` (198,887 x 350), no image and no transcripts.
-  `sdata_repr` shows two columns for `cells`, which fits circles (geometry and radius), so they are recorded as
-  positions and the store has no segmentation item. If they are polygons, they are the authors' Baysor outlines:
-  cell_segmentation_source author, cell_segmentation_method algorithmic, not ground truth.
+  Spatial domains. The store has no categorical region or domain column. `crypt_villi_axis`, `predicted_longitudinal`
+  and `epithelial_distance` are continuous axes; the paper's muscularis, villus crypt and villus top regions come
+  from gates drawn by hand on the IMAP ("Gate boundaries were drawn manually to distinguish the muscularis, villus
+  crypt and villus top"), but those gate assignments are not a column of this table. So `spatial_domain_*` is left
+  out. A maintainer who wants ground truth of this kind would have to recompute the gates.
 
-  Ground truth: cell types (author, both). Proposed `cell_type` column: Subtype, with Type and Class as coarser
-  annotation columns; the values were not inspected. The maintainer decides which level becomes `cell_type`.
-  Batch: the table has a `batch` column; what a batch is was not found.
-  Other columns: predicted_longitudinal, crypt_villi_axis and epithelial_distance are positions along tissue axes
-  that the authors computed, continuous values, not spatial domains.
+  Other columns, not listed as candidates: `total_transcripts`, `nuclear_transcripts`, `cytoplasmic_transcripts` and
+  `nuclear_transcript_percentage` are per-cell QC counts, `cell`, `cell_id`, `x`, `y` and `region` are identifiers
+  and coordinates.
 
-  Organism, assay and tissue: catalog terms NCBITaxon:10090, EFO "10x Xenium", UBERON:0002108 (small intestine); not
-  checked in OLS4, so no suggested_obs. No sensitive columns (mice).
+  Sensitive columns: none. Every observation is from a mouse, so there is no donor metadata and
+  `dataset_data_access` is `not_applicable`.
 
-  Catalog:
-  - segmentation_source is `vendor`. The GEO copy says the nuclei were segmented with Cellpose 2.0 and the cell
-    boundaries predicted with Baysor, by the authors, and the table carries the authors' annotations. Expected
-    `depositor`.
-  - license is `ncbi-geo-policy` with license_redistributable True. No licence statement for this record was found.
-  - disease is `lymphocytic choriomeningitis` (MONDO:0001449), disease_class `neurological`. The preprint describes
-    an acute systemic infection of mice with LCMV Armstrong and names no disease or diagnosis.
-  - doi 10.1038/s41586-024-08466-x: consistent with the citation on the GEO copy.
-  - organism and tissue: consistent with the GEO copy (Mus musculus, small intestine).
+  Catalog values.
+  - `license` = "ncbi-geo-policy", `license_url` = https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html,
+    `license_redistributable` = True: not confirmed. No licence statement was found for this record and the GEO
+    disclaimer page could not be fetched here. Recorded as NOASSERTION.
+  - `segmentation_source` = "vendor": contradicted. GEO's processing description and the paper both say the authors
+    segmented nuclei with Cellpose and predicted cell boundaries with Baysor rather than using the Xenium onboard
+    segmentation. (The store carries no segmentation element either way.)
+  - `disease` = "lymphocytic choriomeningitis", `disease_id` = MONDO:0001449, `disease_class` = "neurological":
+    contradicted for this sample. MONDO:0001449 is defined in OLS4 as "A form of meningitis caused by lymphocytic
+    choriomeningitis virus" (https://www.ebi.ac.uk/ols4/api/ontologies/mondo/terms?obo_id=MONDO:0001449); the sample
+    is small intestine of a mouse infected with LCMV ("treatment: infection with LCMV"), and neither the GEO record
+    nor the paper gives it a diagnosis. No disease term is suggested; `pathological` = True is likewise unsupported
+    as a diagnosis.
+  - `doi` = 10.1038/s41586-024-08466-x and `pmid` = 39843748: confirmed; the paper's data availability statement
+    names GSE280895 as the Xenium and MERSCOPE deposit.
+  - `organism` = mouse, `tissue` = small intestine, `assay` = 10x Xenium, `panel_size` = 350: confirmed on the GEO
+    record and in the paper.
+  - `dataset_url` and `canonical_key` = geo:GSM8607203, `study_id` = geo:GSE280895: confirmed as accessions; note
+    that the counts come from the series-level file GSE280895_timecourse.h5ad, not from a file of GSM8607203, so the
+    series record is the right `dataset_url`.

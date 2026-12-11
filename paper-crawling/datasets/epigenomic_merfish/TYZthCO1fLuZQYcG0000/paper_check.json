@@ -1,0 +1,62 @@
+{
+  "uid": "TYZthCO1fLuZQYcG0000",
+  "paper_read": "full text",
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9691621/",
+  "ground_truth": [
+    {
+      "kind": "spatial domains",
+      "made_by": "authors, manual",
+      "description": "Cortical layer per cell: the authors identified the layers by hand by comparing the DAPI image with the Allen atlas, approximated the layer borders as concentric arcs and assigned each cell by its radial position.",
+      "where_in_paper": "Methods (STAR Methods, analysis of adult mouse cortex epigenomic MERFISH data, layer assignment); Figures 2B and 4B"
+    },
+    {
+      "kind": "segmentation",
+      "made_by": "authors, computational",
+      "description": "Nuclei were segmented by a watershed algorithm on the DAPI stain; no manual checking is described, and the deposit carries only a cell ID per decoded locus and cell centroids, not masks or outlines.",
+      "where_in_paper": "Methods (STAR Methods, image analysis / nuclei segmentation); Figure 4A shows the outlines"
+    }
+  ],
+  "resources": [
+    {
+      "what": "Per-cell table for H3K27ac cortex replicate 2: cell ID, layer ID, cell centroid in global x and y (per the README)",
+      "url": "https://zenodo.org/records/7075964/files/H3K27ac_cortex_rep2_cellinfo.xlsx?download=1",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "H3K27ac_cortex_rep2_cellinfo.xlsx"
+    },
+    {
+      "what": "Decoded loci for H3K27ac cortex replicate 2: 3D position, barcode ID and cell ID of each spot (per the README)",
+      "url": "https://zenodo.org/records/7075964/files/H3K27ac_cortex_rep2.xlsx?download=1",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "H3K27ac_cortex_rep2.xlsx"
+    },
+    {
+      "what": "README describing every file of the deposit",
+      "url": "https://zenodo.org/records/7075964/files/README.txt?download=1",
+      "direct_download": true,
+      "url_seen": true,
+      "filename": "README.txt"
+    },
+    {
+      "what": "Zenodo landing page of the deposit (21 files)",
+      "url": "https://zenodo.org/records/7075964",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    },
+    {
+      "what": "Analysis code named in the paper's data and code availability statement (not opened)",
+      "url": "https://github.com/TianLuHarvard/Code",
+      "direct_download": false,
+      "url_seen": true,
+      "filename": null
+    }
+  ],
+  "verdict": "yes",
+  "verdict_reason": "The authors assigned cortical layers by hand and the per-cell layer ID for this replicate is in a downloadable cellinfo file on Zenodo.",
+  "evidence_quote": "manually identified by comparing the DAPI staining",
+  "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9691621/",
+  "label_columns_match": null,
+  "notes": "The ground truth is the cortical layer (spatial domain), NOT a segmentation: the current assumption 'author segmentation' is not backed by a file, since the deposit holds no masks or outlines (only cell IDs on spots and centroids), and the segmentation was an unchecked DAPI watershed. No cell types for this sample. Column names were not checked (data files not opened); the README's cellinfo entry has what looks like a copy-paste slip between H3K4me3 and H3K27ac, so check the headers. The quote was returned by the fetch tool's reader, not seen by me in raw page text; verify before reuse."
+}

@@ -1,0 +1,42 @@
+{
+ "uid": "Co5CGew9UTLrJxdJ0000",
+ "paper_read": "full text",
+ "paper_url": "https://www.nature.com/articles/s41586-022-05094-1",
+ "ground_truth": [
+  {
+   "kind": "cell types",
+   "made_by": "pipeline or vendor",
+   "description": "Unsupervised clustering of pixels, with cell identities added by integration/label transfer from scRNA-seq and scATAC-seq reference atlases.",
+   "where_in_paper": "Methods, data analysis / integration section"
+  }
+ ],
+ "resources": [
+  {
+   "what": "Fragments file for P21 brain (20 um), no labels",
+   "url": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6043nnn/GSM6043256/suppl/GSM6043256_P21_brain_20um_fragments.tsv.gz",
+   "direct_download": true,
+   "url_seen": true,
+   "filename": "GSM6043256_P21_brain_20um_fragments.tsv.gz"
+  },
+  {
+   "what": "Spatial folder for P21 brain (image, positions), no labels",
+   "url": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6043nnn/GSM6043256/suppl/GSM6043256_P21_brain_spatial.tar.gz",
+   "direct_download": true,
+   "url_seen": true,
+   "filename": "GSM6043256_P21_brain_spatial.tar.gz"
+  },
+  {
+   "what": "GEO series landing page",
+   "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE171943",
+   "direct_download": false,
+   "url_seen": true,
+   "filename": null
+  }
+ ],
+ "verdict": "no",
+ "verdict_reason": "Labels in the paper come from unsupervised clustering plus automated label transfer, and the GEO sample has only a fragments file and a spatial folder.",
+ "evidence_quote": "Cell type identification and pseudo-scRNA-seq profiles were added through integration",
+ "evidence_url": "https://www.nature.com/articles/s41586-022-05094-1",
+ "label_columns_match": null,
+ "notes": "Paper was read through WebFetch (a stored copy, answered by a small model): the Methods were covered but the data availability statement was not returned, and the quote was relayed by that model, so check it against the page before reuse. On-tissue pixels were picked by hand from the microscope image (tissue mask, not cell segmentation). No nucleus segmentation is deposited. GEO series and sample records were read in GEO's text view (acc.cgi?...&form=text) because the HTML page returned a browser check to WebFetch."
+}
